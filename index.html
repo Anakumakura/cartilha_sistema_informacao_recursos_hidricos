@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cartilha Prática: Sistemas de Informação sobre Recursos Hídricos e Hidrometeorologia (SNIRH, SEMA-MT, INMET, CEMADEN)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+    
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #0f172a;
+      background-color: #f8fafc;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      .page-break { page-break-after: always; break-after: page; }
+      body { background: white !important; font-size: 11pt; }
+      .slide-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; margin-bottom: 2rem !important; break-inside: avoid; }
+    }
+
+    /* Lightbox modal styling */
+    .lightbox-modal {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(8px);
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+    }
+    .lightbox-modal.active {
+      display: flex;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 antialiased selection:bg-cyan-500 selection:text-white">
+
+  <!-- MODAL LIGHTBOX PARA ZOOM EM TELA CHEIA (HD) -->
+  <div id="lightbox" class="lightbox-modal no-print" onclick="closeLightbox(event)">
+    <div class="relative max-w-7xl max-h-[96vh] w-full flex flex-col items-center" onclick="event.stopPropagation()">
+      <div class="w-full flex items-center justify-between pb-3 text-white border-b border-slate-700/60 mb-3">
+        <div class="flex items-center gap-3">
+          <span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 font-mono">RESOLUÇÃO NATIVA 1536px HD</span>
+          <h4 id="lightbox-caption" class="text-sm md:text-base font-semibold text-slate-200 truncate max-w-2xl">Visualização em Alta Resolução</h4>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="toggleZoom()" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+            <span id="zoom-text">Zoom 100%</span>
+          </button>
+          <button onclick="closeLightbox()" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-red-600/80 hover:bg-red-600 text-white transition flex items-center gap-1">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            <span>Fechar (Esc)</span>
+          </button>
+        </div>
+      </div>
+      <div class="relative w-full overflow-auto max-h-[82vh] rounded-xl bg-slate-900/80 p-2 flex items-center justify-center border border-slate-700/50 shadow-2xl">
+        <img id="lightbox-img" src="" alt="Zoom Tela Cheia" class="max-w-full max-h-[80vh] object-contain rounded-lg transition-transform duration-200 cursor-zoom-out" onclick="toggleZoom()">
+      </div>
+      <p class="text-xs text-slate-400 mt-2 text-center">Dica: Você pode rolar a imagem ou clicar para alternar o tamanho nativo. Pressione ESC para fechar.</p>
+    </div>
+  </div>
+
+  <!-- BARRA DE NAVEGAÇÃO SUPERIOR FIXA -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-600 to-blue-700 flex items-center justify-center text-white font-bold shadow-md shadow-cyan-500/20">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+        </div>
+        <div>
+          <h1 class="font-extrabold text-slate-900 text-sm md:text-base leading-tight">PROFÁGUA / UNEMAT &bull; Cartilha Prática</h1>
+          <p class="text-xs text-slate-500 font-medium">Sistemas de Informação Hídrica: SNIRH, SEMA-MT, INMET e CEMADEN</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="#sumario" class="hidden sm:inline-flex px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Sumário</a>
+        <a href="#referencias" class="hidden sm:inline-flex px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Referências ABNT</a>
+        <button onclick="window.print()" class="px-3.5 py-1.5 text-xs font-bold rounded-lg bg-cyan-600 hover:bg-cyan-700 text-white shadow-sm shadow-cyan-600/30 transition flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          <span>Gerar PDF / Imprimir</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+    <!-- CAPA E APRESENTAÇÃO INSTITUCIONAL -->
+    <section class="bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 rounded-3xl p-8 sm:p-12 text-white shadow-2xl border border-slate-800 relative overflow-hidden">
+      <div class="absolute -top-32 -right-32 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="relative z-10 space-y-6">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-3 py-1 text-xs font-bold tracking-wider uppercase rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">Mestrado Profissional PROFÁGUA</span>
+          <span class="px-3 py-1 text-xs font-bold tracking-wider uppercase rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30">UNEMAT &bull; Polo Cáceres</span>
+          <span class="px-3 py-1 text-xs font-bold tracking-wider uppercase rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">CAPES &bull; Produto Educacional (PTE)</span>
+        </div>
+        
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
+          Recursos Hídricos no Brasil e em Mato Grosso:
+          <span class="block text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-300 to-blue-300">
+            Guia Prático Operacional dos Sistemas de Informação
+          </span>
+        </h1>
+        
+        <p class="text-slate-300 text-lg max-w-4xl leading-relaxed">
+          Manual técnico-metodológico e cartilha instrucional para capacitação profissional, consulta pública e suporte à decisão na gestão de recursos hídricos. Abrange os procedimentos operacionais e analíticos no <strong class="text-white">SNIRH (HidroWeb/ANA)</strong>, <strong class="text-white">Geoportal SEMA-MT</strong>, <strong class="text-white">INMET</strong> e <strong class="text-white">CEMADEN</strong>.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-6 border-t border-slate-800/80 text-sm">
+          <div class="bg-slate-800/60 p-4 rounded-xl border border-slate-700/50">
+            <div class="text-xs text-slate-400 font-semibold uppercase tracking-wider">Discentes / Autores</div>
+            <div class="font-bold text-white mt-1">Ana Eva Rezende Kumakura</div>
+            <div class="font-bold text-white">Daniel Mateus Guia da Costa</div>
+          </div>
+          <div class="bg-slate-800/60 p-4 rounded-xl border border-slate-700/50">
+            <div class="text-xs text-slate-400 font-semibold uppercase tracking-wider">Docente Orientadora</div>
+            <div class="font-bold text-white mt-1">Prof.ª Dr.ª Solange Aparecida Arrolho da Silva</div>
+            <div class="text-xs text-cyan-300 mt-0.5">Disciplina: Instrumentos de Gestão de RH</div>
+          </div>
+          <div class="bg-slate-800/60 p-4 rounded-xl border border-slate-700/50">
+            <div class="text-xs text-slate-400 font-semibold uppercase tracking-wider">Instituição e Localização</div>
+            <div class="font-bold text-white mt-1">UNEMAT &bull; Cáceres - MT</div>
+            <div class="text-xs text-slate-400 mt-0.5">Ano Letivo 2026 &bull; Formato Widescreen HD</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUMÁRIO INTERATIVO -->
+    <nav id="sumario" class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+      <h2 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+        <svg class="w-5 h-5 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"/></svg>
+        <span>Sumário das Telas e Módulos Instrucionais</span>
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
+        <a href="#slide-04" class="p-3 rounded-xl bg-slate-50 hover:bg-cyan-50 border border-slate-200/80 hover:border-cyan-300 transition text-slate-700 hover:text-cyan-900 font-medium flex items-center gap-2">
+          <span class="w-6 h-6 rounded-md bg-cyan-600 text-white text-xs font-bold flex items-center justify-center flex-shrink-0">04</span>
+          <span class="truncate">SNIRH: Busca Mato Grosso</span>
+        </a>
+        <a href="#slide-05" class="p-3 rounded-xl bg-slate-50 hover:bg-cyan-50 border border-slate-200/80 hover:border-cyan-300 transition text-slate-700 hover:text-cyan-900 font-medium flex items-center gap-2">
+          <span class="w-6 h-6 rounded-md bg-cyan-600 text-white text-xs font-bold flex items-center justify-center flex-shrink-0">05</span>
+          <span class="truncate">SNIRH: Mapa e Estações RHN</span>
+        </a>
+        <a href="#slide-06" class="p-3 rounded-xl bg-slate-50 hover:bg-cyan-50 border border-slate-200/80 hover:border-cyan-300 transition text-slate-700 hover:text-cyan-900 font-medium flex items-center gap-2">
+          <span class="w-6 h-6 rounded-md bg-cyan-600 text-white text-xs font-bold flex items-center justify-center flex-shrink-0">06</span>
+          <span class="truncate">SNIRH: Downloads em Lote</span>
+        </a>
+        <a href="#slide-07" class="p-3 rounded-xl bg-slate-50 hover:bg-cyan-50 border border-slate-200/80 hover:border-cyan-300 transition text-slate-700 hover:text-cyan-900 font-medium flex items-center gap-2">
+          <span class="w-6 h-6 rounded-md bg-cyan-600 text-white text-xs font-bold flex items-center justify-center flex-shrink-0">07</span>
+          <span class="truncate">SNIRH: API Restful</span>
+        </a>
+        <a href="#slide-08" class="p-3 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200/80 hover:border-emerald-300 transition text-slate-700 hover:text-emerald-900 font-medium flex items-center gap-2">
+          <span class="w-6 h-6 rounded-md bg-emerald-600 text-white text-xs font-bold flex items-center justify-center flex-shrink-0">08</span>
+          <span class="truncate">SEMA-MT: Base de Referência</span>
+        </a>
+        <a href="#slide-09" class="p-3 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200/80 hover:border-emerald-300 transition text-slate-700 hover:text-emerald-900 font-medium flex items-center gap-2">
+          <span class="w-6 h-6 rounded-md bg-emerald-600 text-white text-xs font-bold flex items-center justify-center flex-shrink-0">09</span>
+          <span class="truncate">SEMA-MT: Hidrografia 1:25.000</span>
+        </a>
+        <a href="#slide-10" class="p-3 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200/80 hover:border-emerald-300 transition text-slate-700 hover:text-emerald-900 font-medium flex items-center gap-2">
+          <span class="w-6 h-6 rounded-md bg-emerald-600 text-white text-xs font-bold flex items-center justify-center flex-shrink-0">10</span>
+          <span class="truncate">SEMA-MT: Outorgas SIGA</span>
+        </a>
+        <a href="#slide-11" class="p-3 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200/80 hover:border-amber-300 transition text-slate-700 hover:text-amber-900 font-medium flex items-center gap-2">
+          <span class="w-6 h-6 rounded-md bg-amber-600 text-white text-xs font-bold flex items-center justify-center flex-shrink-0">11</span>
+          <span class="truncate">INMET: Satélite e Estações</span>
+        </a>
+        <a href="#slide-12" class="p-3 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200/80 hover:border-amber-300 transition text-slate-700 hover:text-amber-900 font-medium flex items-center gap-2">
+          <span class="w-6 h-6 rounded-md bg-amber-600 text-white text-xs font-bold flex items-center justify-center flex-shrink-0">12</span>
+          <span class="truncate">INMET: Gráficos Nova Maringá</span>
+        </a>
+        <a href="#slide-13" class="p-3 rounded-xl bg-slate-50 hover:bg-purple-50 border border-slate-200/80 hover:border-purple-300 transition text-slate-700 hover:text-purple-900 font-medium flex items-center gap-2">
+          <span class="w-6 h-6 rounded-md bg-purple-600 text-white text-xs font-bold flex items-center justify-center flex-shrink-0">13</span>
+          <span class="truncate">CEMADEN: Mapa PCDs e Risco</span>
+        </a>
+        <a href="#slide-14" class="p-3 rounded-xl bg-slate-50 hover:bg-purple-50 border border-slate-200/80 hover:border-purple-300 transition text-slate-700 hover:text-purple-900 font-medium flex items-center gap-2">
+          <span class="w-6 h-6 rounded-md bg-purple-600 text-white text-xs font-bold flex items-center justify-center flex-shrink-0">14</span>
+          <span class="truncate">CEMADEN: Downloads de Chuva</span>
+        </a>
+        <a href="#slide-15" class="p-3 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200/80 hover:border-blue-300 transition text-slate-700 hover:text-blue-900 font-medium flex items-center gap-2">
+          <span class="w-6 h-6 rounded-md bg-blue-600 text-white text-xs font-bold flex items-center justify-center flex-shrink-0">15</span>
+          <span class="truncate">Matriz Comparativa</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- FUNDAMENTAÇÃO LEGAL (SLIDE 02) -->
+    <section class="slide-card bg-white rounded-3xl p-8 sm:p-10 shadow-sm border border-slate-200 space-y-6">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+        <div class="flex items-center gap-3">
+          <span class="px-3 py-1 bg-blue-50 text-blue-700 border border-blue-200 rounded-full text-xs font-bold font-mono">SLIDE 02/16</span>
+          <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Marco Regulatório e Conceitual</span>
+        </div>
+        <span class="text-xs font-medium text-slate-400">Lei Federal nº 9.433/1997 &bull; Lei Estadual nº 6.945/1997</span>
+      </div>
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Fundamentação: O Sistema de Informações sobre Recursos Hídricos</h2>
+        <p class="text-slate-600 mt-2 text-base leading-relaxed">
+          O Sistema de Informações sobre Recursos Hídricos (SNIRH) é um dos <strong class="text-slate-900">cinco instrumentos de gestão</strong> previstos expressamente no Art. 5º, inciso V, e detalhado nos Arts. 25 a 28 da Lei das Águas. Em Mato Grosso, a Lei Estadual nº 6.945/1997 estabelece a integração das bases estaduais ao sistema nacional.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+          <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-lg mb-3">1</div>
+          <h3 class="font-bold text-slate-900 text-base">Princípios da Informação</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">Descentralização da obtenção e produção de dados, coordenação unificada do sistema e ampla publicidade e transparência à sociedade civil.</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+          <div class="w-10 h-10 rounded-xl bg-cyan-600 text-white flex items-center justify-center font-bold text-lg mb-3">2</div>
+          <h3 class="font-bold text-slate-900 text-base">Objetivos Estratégicos</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">Reunir, consistir e divulgar dados sobre qualidade e quantidade das águas, balanço hídrico disponibilidade vs demanda e cadastros de usuários de água.</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+          <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-lg mb-3">3</div>
+          <h3 class="font-bold text-slate-900 text-base">Suporte à Decisão</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">Subsidiar tecnicamente os Comitês de Bacia Hidrográfica (CBHs), a emissão de outorgas, a cobrança pelo uso da água e o enquadramento de corpos hídricos.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARQUITETURA SISTÊMICA (SLIDE 03) -->
+    <section class="slide-card bg-white rounded-3xl p-8 sm:p-10 shadow-sm border border-slate-200 space-y-6">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+        <div class="flex items-center gap-3">
+          <span class="px-3 py-1 bg-indigo-50 text-indigo-700 border border-indigo-200 rounded-full text-xs font-bold font-mono">SLIDE 03/16</span>
+          <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Interoperabilidade e Escalas</span>
+        </div>
+        <span class="text-xs font-medium text-slate-400">Federação &bull; Estado &bull; Meteorologia &bull; Alertas</span>
+      </div>
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Arquitetura Integrada dos Quatro Sistemas Analisados</h2>
+        <p class="text-slate-600 mt-2 text-base leading-relaxed">
+          Nenhum sistema opera isoladamente na moderna governança hídrica. A articulação entre os quatro órgãos compõe o ciclo completo de diagnóstico, monitoramento contínuo, regulação ambiental e prevenção de eventos hidrológicos críticos:
+        </p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
+        <div class="p-5 rounded-2xl bg-cyan-50/70 border border-cyan-200 space-y-2">
+          <div class="text-xs font-bold uppercase tracking-wider text-cyan-800">1. Federal / Hidrológico</div>
+          <h3 class="font-extrabold text-cyan-950 text-lg">SNIRH &bull; HidroWeb</h3>
+          <p class="text-xs text-slate-700 leading-relaxed">Gerenciado pela <strong class="text-slate-900">ANA</strong>. Centraliza a Rede Hidrometeorológica Nacional (RHN), séries históricas de vazão (Q), cota (H), sedimentos e qualidade da água.</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-2">
+          <div class="text-xs font-bold uppercase tracking-wider text-emerald-800">2. Estadual / Territorial</div>
+          <h3 class="font-extrabold text-emerald-950 text-lg">Geoportal SEMA-MT</h3>
+          <p class="text-xs text-slate-700 leading-relaxed">Gerenciado pela <strong class="text-slate-900">SEMA-MT</strong>. Infraestrutura de dados espaciais com hidrografia de alta resolução (1:25.000), drenos agrícolas e pontos de outorga do SIGA.</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-2">
+          <div class="text-xs font-bold uppercase tracking-wider text-amber-800">3. Meteorológico / Horário</div>
+          <h3 class="font-extrabold text-amber-950 text-lg">INMET</h3>
+          <p class="text-xs text-slate-700 leading-relaxed">Gerenciado pelo <strong class="text-slate-900">MAPA</strong>. Estações meteorológicas automáticas horárias com temperatura, umidade, vento, radiação e chuva em tempo real.</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-purple-50/70 border border-purple-200 space-y-2">
+          <div class="text-xs font-bold uppercase tracking-wider text-purple-800">4. Riscos / Alertas</div>
+          <h3 class="font-extrabold text-purple-950 text-lg">CEMADEN</h3>
+          <p class="text-xs text-slate-700 leading-relaxed">Gerenciado pelo <strong class="text-slate-900">MCTI</strong>. Plataforma de monitoramento de risco de desastres naturais com PCDs pluviométricas e hidrológicas para mitigação de cheias e estiagens.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 04: HIDROWEB - BUSCA MT -->
+    <article id="slide-04" class="slide-card bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+        <div class="flex items-center gap-3">
+          <span class="px-3 py-1 bg-cyan-100 text-cyan-800 border border-cyan-300 rounded-full text-xs font-bold font-mono">SLIDE 04/16</span>
+          <span class="px-2.5 py-0.5 bg-slate-100 text-slate-700 rounded text-xs font-semibold">SNIRH &bull; ANA</span>
+        </div>
+        <span class="text-xs text-slate-500 font-mono">URL: snirh.gov.br/hidroweb &bull; Versão 3.3.0</span>
+      </div>
+
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Busca Estruturada e Malha Hidrográfica de Mato Grosso no HidroWeb</h2>
+        <p class="text-slate-600 mt-2 text-base leading-relaxed">
+          Ao acessar a interface web do HidroWeb v3.3, o usuário dispõe de um mecanismo de indexação espacial e textual. A inserção do descritor <strong class="text-slate-900">"MATO GROSSO"</strong> na barra superior de busca dispara a recuperação de estações associadas às bacias estaduais e evidencia em azul toda a malha hidrográfica conectada.
+        </p>
+      </div>
+
+      <!-- VISUAL HERO STAGE (IMAGEM GRANDE EM ALTA DEFINIÇÃO COM BOTÃO DE ZOOM) -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between text-xs text-slate-500 px-1">
+          <span class="font-medium flex items-center gap-1.5 text-cyan-700">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            Interface Real do Sistema HidroWeb (Base de Dados da ANA)
+          </span>
+          <button onclick="openLightbox('./img/sharp_print_hidroweb_busca_mt.jpg', 'HidroWeb: Busca Estruturada por Mato Grosso e Malha Hidrográfica')" class="text-xs font-semibold text-cyan-600 hover:text-cyan-800 transition flex items-center gap-1 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+            Clique para Ampliar em Tela Cheia (Zoom HD)
+          </button>
+        </div>
+        <div class="relative group bg-slate-900 rounded-2xl p-2 sm:p-3 border border-slate-300 shadow-md overflow-hidden cursor-zoom-in" onclick="openLightbox('./img/sharp_print_hidroweb_busca_mt.jpg', 'HidroWeb: Busca Estruturada por Mato Grosso e Malha Hidrográfica')">
+          <img src="./img/sharp_print_hidroweb_busca_mt.jpg" alt="Busca no HidroWeb por Mato Grosso" class="w-full h-auto max-h-[580px] object-contain rounded-xl mx-auto transition-transform duration-300 group-hover:scale-[1.01]">
+          <div class="absolute inset-0 bg-slate-900/10 opacity-0 group-hover:opacity-100 transition flex items-center justify-center pointer-events-none">
+            <span class="px-4 py-2 rounded-full bg-slate-900/80 text-white text-xs font-semibold backdrop-blur shadow-lg flex items-center gap-2">
+              <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+              Clique para ver em resolução máxima nativa
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ANÁLISE TÉCNICA E ROTEIRO PEDAGÓGICO -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="flex items-center gap-2 text-cyan-700 font-bold text-sm">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/><path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"/></svg>
+            <span>O que Observar na Tela</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Destaque visual da malha azul cobrindo as bacias formadoras de MT (Amazônica, Tocantins-Araguaia e Paraguai/Prata). O menu suspenso de busca sugere estações homônimas ("Engenho Mato Grosso", "Vila Bela") e limites estaduais.
+          </p>
+        </div>
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="flex items-center gap-2 text-blue-700 font-bold text-sm">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/></svg>
+            <span>Passo a Passo Operacional</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            1. No campo de busca superior, digite o nome do estado, da estação ou o código de 8 dígitos.<br>
+            2. Selecione a opção desejada na listagem preditiva.<br>
+            3. Utilize os botões flutuantes inferiores para ativar camadas, tabela e filtros temáticos.
+          </p>
+        </div>
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="flex items-center gap-2 text-indigo-700 font-bold text-sm">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V7.414A2 2 0 0015.414 6L12 2.586A2 2 0 0010.586 2H6zm5 6a1 1 0 10-2 0v3.586l-1.293-1.293a1 1 0 10-1.414 1.414l3 3a1 1 0 001.414 0l3-3a1 1 0 00-1.414-1.414L11 11.586V8z" clip-rule="evenodd"/></svg>
+            <span>Aplicação na Gestão Hídrica</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Identificação inicial de estações de monitoramento a montante e jusante de empreendimentos outorgados ou obras hidráulicas, garantindo aderência aos estudos de regionalização de vazão da bacia.
+          </p>
+        </div>
+      </div>
+    </article>
+
+    <!-- SLIDE 05: HIDROWEB - MAPA E TABELA RHN -->
+    <article id="slide-05" class="slide-card bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+        <div class="flex items-center gap-3">
+          <span class="px-3 py-1 bg-cyan-100 text-cyan-800 border border-cyan-300 rounded-full text-xs font-bold font-mono">SLIDE 05/16</span>
+          <span class="px-2.5 py-0.5 bg-slate-100 text-slate-700 rounded text-xs font-semibold">SNIRH &bull; ANA</span>
+        </div>
+        <span class="text-xs text-slate-500 font-mono">Ferramentas Geoespaciais &bull; Tabela da RHN</span>
+      </div>
+
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Painel do Mapa HidroWeb e Tabela da RHN em Mato Grosso</h2>
+        <p class="text-slate-600 mt-2 text-base leading-relaxed">
+          O mapa interativo exibe as estações fluviométricas e pluviométricas cadastradas na Rede Hidrometeorológica Nacional (RHN). A barra flutuante inferior permite alternar entre a exibição geográfica e a visualização tabular de atributos (código, rio, operadora, área de drenagem e período de dados).
+        </p>
+      </div>
+
+      <div class="space-y-2">
+        <div class="flex items-center justify-between text-xs text-slate-500 px-1">
+          <span class="font-medium flex items-center gap-1.5 text-cyan-700">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            Interface Real: Barra de Ferramentas, Camadas e Painel de Estações
+          </span>
+          <button onclick="openLightbox('./img/sharp_print_hidroweb_mapa.jpg', 'HidroWeb: Mapa Interativo e Tabela da RHN')" class="text-xs font-semibold text-cyan-600 hover:text-cyan-800 transition flex items-center gap-1 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+            Clique para Ampliar em Tela Cheia (Zoom HD)
+          </button>
+        </div>
+        <div class="relative group bg-slate-900 rounded-2xl p-2 sm:p-3 border border-slate-300 shadow-md overflow-hidden cursor-zoom-in" onclick="openLightbox('./img/sharp_print_hidroweb_mapa.jpg', 'HidroWeb: Mapa Interativo e Tabela da RHN')">
+          <img src="./img/sharp_print_hidroweb_mapa.jpg" alt="Mapa Interativo HidroWeb com Ferramentas" class="w-full h-auto max-h-[580px] object-contain rounded-xl mx-auto transition-transform duration-300 group-hover:scale-[1.01]">
+          <div class="absolute inset-0 bg-slate-900/10 opacity-0 group-hover:opacity-100 transition flex items-center justify-center pointer-events-none">
+            <span class="px-4 py-2 rounded-full bg-slate-900/80 text-white text-xs font-semibold backdrop-blur shadow-lg flex items-center gap-2">
+              <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+              Clique para ver em resolução máxima nativa
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="flex items-center gap-2 text-cyan-700 font-bold text-sm">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/><path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"/></svg>
+            <span>O que Observar na Tela</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Barra inferior com ícones azuis: Lista de camadas, Filtro avançado, Medição de distâncias e áreas, Visualização tabular de estações e alternância de mapa base (satélite/vetorial).
+          </p>
+        </div>
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="flex items-center gap-2 text-blue-700 font-bold text-sm">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/></svg>
+            <span>Passo a Passo Operacional</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            1. Aproxime o zoom na bacia de interesse (ex.: Rio Cuiabá, Teles Pires ou Araguaia).<br>
+            2. Clique no ícone de tabela para listar todas as estações visíveis no viewport.<br>
+            3. Clique diretamente sobre o ponto da estação para abrir o popup com resumo histórico.
+          </p>
+        </div>
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="flex items-center gap-2 text-indigo-700 font-bold text-sm">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V7.414A2 2 0 0015.414 6L12 2.586A2 2 0 0010.586 2H6zm5 6a1 1 0 10-2 0v3.586l-1.293-1.293a1 1 0 10-1.414 1.414l3 3a1 1 0 001.414 0l3-3a1 1 0 00-1.414-1.414L11 11.586V8z" clip-rule="evenodd"/></svg>
+            <span>Aplicação na Gestão Hídrica</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Permite aos gestores e comitês verificar a densidade da rede de monitoramento em sub-bacias estratégicas e diagnosticar "vazios amostrais" para priorização de novas instalações de PCDs.
+          </p>
+        </div>
+      </div>
+    </article>
+
+    <!-- SLIDE 06: HIDROWEB - DOWNLOADS EM LOTE -->
+    <article id="slide-06" class="slide-card bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+        <div class="flex items-center gap-3">
+          <span class="px-3 py-1 bg-cyan-100 text-cyan-800 border border-cyan-300 rounded-full text-xs font-bold font-mono">SLIDE 06/16</span>
+          <span class="px-2.5 py-0.5 bg-slate-100 text-slate-700 rounded text-xs font-semibold">SNIRH &bull; ANA</span>
+        </div>
+        <span class="text-xs text-slate-500 font-mono">Exportação &bull; Dados Brutos e Consistidos</span>
+      </div>
+
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Módulo de Downloads em Lote de Séries Históricas</h2>
+        <p class="text-slate-600 mt-2 text-base leading-relaxed">
+          O módulo <strong class="text-slate-900">"Downloads"</strong> possibilita a descarregamento massivo de séries completas de dados hidrológicos para processamento em softwares estatísticos (R, Python, Excel, HEC-HMS). É possível selecionar bacias hidrográficas inteiras ou listas específicas de estações.
+        </p>
+      </div>
+
+      <div class="space-y-2">
+        <div class="flex items-center justify-between text-xs text-slate-500 px-1">
+          <span class="font-medium flex items-center gap-1.5 text-cyan-700">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            Interface Real: Tela de Seleção de Bacias e Download em Lote (TXT/ZIP/MDB)
+          </span>
+          <button onclick="openLightbox('./img/sharp_print_hidroweb_downloads.png', 'HidroWeb: Módulo de Downloads em Lote')" class="text-xs font-semibold text-cyan-600 hover:text-cyan-800 transition flex items-center gap-1 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+            Clique para Ampliar em Tela Cheia (Zoom HD)
+          </button>
+        </div>
+        <div class="relative group bg-slate-900 rounded-2xl p-2 sm:p-3 border border-slate-300 shadow-md overflow-hidden cursor-zoom-in" onclick="openLightbox('./img/sharp_print_hidroweb_downloads.png', 'HidroWeb: Módulo de Downloads em Lote')">
+          <img src="./img/sharp_print_hidroweb_downloads.png" alt="Interface de Downloads do HidroWeb" class="w-full h-auto max-h-[580px] object-contain rounded-xl mx-auto transition-transform duration-300 group-hover:scale-[1.01]">
+          <div class="absolute inset-0 bg-slate-900/10 opacity-0 group-hover:opacity-100 transition flex items-center justify-center pointer-events-none">
+            <span class="px-4 py-2 rounded-full bg-slate-900/80 text-white text-xs font-semibold backdrop-blur shadow-lg flex items-center gap-2">
+              <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+              Clique para ver em resolução máxima nativa
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="flex items-center gap-2 text-cyan-700 font-bold text-sm">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/><path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"/></svg>
+            <span>O que Observar na Tela</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Painel lateral de navegação com as abas: "Apresentação", "Séries Históricas", "Mapa", "Downloads" e "Solicite Acesso API". A área central exibe as opções de filtro por macrobacias e tipos de dados.
+          </p>
+        </div>
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="flex items-center gap-2 text-blue-700 font-bold text-sm">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/></svg>
+            <span>Passo a Passo Operacional</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            1. Acesse a aba "Downloads" no menu lateral esquerdo.<br>
+            2. Selecione o tipo de dados: Chuva (pluviometria), Nível/Vazão (fluviometria) ou Perfil de Sedimentos.<br>
+            3. Escolha o formato desejado (arquivos padronizados TXT ou base Access MDB) e inicie o download compactado.
+          </p>
+        </div>
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="flex items-center gap-2 text-indigo-700 font-bold text-sm">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V7.414A2 2 0 0015.414 6L12 2.586A2 2 0 0010.586 2H6zm5 6a1 1 0 10-2 0v3.586l-1.293-1.293a1 1 0 10-1.414 1.414l3 3a1 1 0 001.414 0l3-3a1 1 0 00-1.414-1.414L11 11.586V8z" clip-rule="evenodd"/></svg>
+            <span>Aplicação na Gestão Hídrica</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Cálculo das vazões características de referência fundamentais para outorga em MT (Q95% e Q7,10), elaboração de curvas de permanência e calibração de modelos hidrológicos de bacia.
+          </p>
+        </div>
+      </div>
+    </article>
+
+    <!-- SLIDE 07: HIDROWEB - API REST -->
+    <article id="slide-07" class="slide-card bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+        <div class="flex items-center gap-3">
+          <span class="px-3 py-1 bg-cyan-100 text-cyan-800 border border-cyan-300 rounded-full text-xs font-bold font-mono">SLIDE 07/16</span>
+          <span class="px-2.5 py-0.5 bg-slate-100 text-slate-700 rounded text-xs font-semibold">SNIRH &bull; ANA</span>
+        </div>
+        <span class="text-xs text-slate-500 font-mono">Interoperabilidade &bull; Web Services RESTful</span>
+      </div>
+
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Integração Automatizada via API Restful do HidroWeb</h2>
+        <p class="text-slate-600 mt-2 text-base leading-relaxed">
+          Para viabilizar a ciência de dados, alimentação de painéis BI e modelos hidrológicos operacionais, a ANA disponibiliza a funcionalidade <strong class="text-slate-900">"Solicite Acesso API"</strong>. Esse recurso conecta rotinas automatizadas diretamente ao banco de dados do SNIRH sem intervenção manual.
+        </p>
+      </div>
+
+      <div class="space-y-2">
+        <div class="flex items-center justify-between text-xs text-slate-500 px-1">
+          <span class="font-medium flex items-center gap-1.5 text-cyan-700">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            Interface Real: Tela de Solicitação e Cadastramento de Chave de Acesso à API
+          </span>
+          <button onclick="openLightbox('./img/sharp_print_hidroweb_api.png', 'HidroWeb: Acesso Automatizado via API Restful')" class="text-xs font-semibold text-cyan-600 hover:text-cyan-800 transition flex items-center gap-1 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+            Clique para Ampliar em Tela Cheia (Zoom HD)
+          </button>
+        </div>
+        <div class="relative group bg-slate-900 rounded-2xl p-2 sm:p-3 border border-slate-300 shadow-md overflow-hidden cursor-zoom-in" onclick="openLightbox('./img/sharp_print_hidroweb_api.png', 'HidroWeb: Acesso Automatizado via API Restful')">
+          <img src="./img/sharp_print_hidroweb_api.png" alt="Solicitação de Acesso à API do HidroWeb" class="w-full h-auto max-h-[580px] object-contain rounded-xl mx-auto transition-transform duration-300 group-hover:scale-[1.01]">
+          <div class="absolute inset-0 bg-slate-900/10 opacity-0 group-hover:opacity-100 transition flex items-center justify-center pointer-events-none">
+            <span class="px-4 py-2 rounded-full bg-slate-900/80 text-white text-xs font-semibold backdrop-blur shadow-lg flex items-center gap-2">
+              <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+              Clique para ver em resolução máxima nativa
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="flex items-center gap-2 text-cyan-700 font-bold text-sm">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/><path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"/></svg>
+            <span>O que Observar na Tela</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Formulário institucional de cadastro de desenvolvedor/pesquisador para obtenção do token JWT de autenticação e documentação dos endpoints REST (Swagger / OpenAPI).
+          </p>
+        </div>
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="flex items-center gap-2 text-blue-700 font-bold text-sm">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/></svg>
+            <span>Passo a Passo Operacional</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            1. Preencha a justificativa de uso acadêmico ou institucional (PROFÁGUA / UNEMAT).<br>
+            2. Obtenha a credencial de consumo.<br>
+            3. Execute requisições HTTP GET (exemplo em Python: <code class="bg-slate-200 px-1 py-0.5 rounded text-slate-800">requests.get('.../estacoes')</code>) recebendo respostas estruturadas em JSON.
+          </p>
+        </div>
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="flex items-center gap-2 text-indigo-700 font-bold text-sm">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V7.414A2 2 0 0015.414 6L12 2.586A2 2 0 0010.586 2H6zm5 6a1 1 0 10-2 0v3.586l-1.293-1.293a1 1 0 10-1.414 1.414l3 3a1 1 0 001.414 0l3-3a1 1 0 00-1.414-1.414L11 11.586V8z" clip-rule="evenodd"/></svg>
+            <span>Aplicação na Gestão Hídrica</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Criação de painéis de telemetria em tempo real (Dashboards WebGIS), sistemas de alerta automatizados para defesa civil e atualização de salas de situação dos comitês de bacia.
+          </p>
+        </div>
+      </div>
+    </article>
+
+    <!-- SLIDE 08: SEMA-MT - BASE DE REFERÊNCIA -->
+    <article id="slide-08" class="slide-card bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+        <div class="flex items-center gap-3">
+          <span class="px-3 py-1 bg-emerald-100 text-emerald-800 border border-emerald-300 rounded-full text-xs font-bold font-mono">SLIDE 08/16</span>
+          <span class="px-2.5 py-0.5 bg-slate-100 text-slate-700 rounded text-xs font-semibold">SEMA-MT &bull; Geoportal</span>
+        </div>
+        <span class="text-xs text-slate-500 font-mono">Datum SIRGAS 2000 (EPSG:4674) &bull; Base Temática</span>
+      </div>
+
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Geoportal SEMA-MT: Base Cartográfica de Referência Estadual</h2>
+        <p class="text-slate-600 mt-2 text-base leading-relaxed">
+          O Geoportal da Secretaria de Estado de Meio Ambiente de Mato Grosso centraliza a Infraestrutura de Dados Espaciais (IDE-MT). O catálogo <strong class="text-slate-900">"Base de Referência"</strong> estrutura as variáveis territoriais obrigatórias para o licenciamento e zoneamento ambiental do estado.
+        </p>
+      </div>
+
+      <div class="space-y-2">
+        <div class="flex items-center justify-between text-xs text-slate-500 px-1">
+          <span class="font-medium flex items-center gap-1.5 text-emerald-700">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            Interface Real: Camadas da Base de Referência Espacial de Mato Grosso
+          </span>
+          <button onclick="openLightbox('./img/sharp_print_sema_base_referencia.jpg', 'Geoportal SEMA-MT: Base Cartográfica de Referência')" class="text-xs font-semibold text-emerald-600 hover:text-emerald-800 transition flex items-center gap-1 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+            Clique para Ampliar em Tela Cheia (Zoom HD)
+          </button>
+        </div>
+        <div class="relative group bg-slate-900 rounded-2xl p-2 sm:p-3 border border-slate-300 shadow-md overflow-hidden cursor-zoom-in" onclick="openLightbox('./img/sharp_print_sema_base_referencia.jpg', 'Geoportal SEMA-MT: Base Cartográfica de Referência')">
+          <img src="./img/sharp_print_sema_base_referencia.jpg" alt="Base de Referência Geoportal SEMA-MT" class="w-full h-auto max-h-[580px] object-contain rounded-xl mx-auto transition-transform duration-300 group-hover:scale-[1.01]">
+          <div class="absolute inset-0 bg-slate-900/10 opacity-0 group-hover:opacity-100 transition flex items-center justify-center pointer-events-none">
+            <span class="px-4 py-2 rounded-full bg-slate-900/80 text-white text-xs font-semibold backdrop-blur shadow-lg flex items-center gap-2">
+              <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+              Clique para ver em resolução máxima nativa
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="flex items-center gap-2 text-emerald-700 font-bold text-sm">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/><path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"/></svg>
+            <span>O que Observar na Tela</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Menu lateral expansível com camadas vetoriais: Áreas de Uso Restrito, Biomas (Cerrado, Pantanal, Amazônia), Assentamentos INCRA/INTERMAT, Terras Indígenas e Unidades de Conservação.
+          </p>
+        </div>
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="flex items-center gap-2 text-teal-700 font-bold text-sm">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/></svg>
+            <span>Passo a Passo Operacional</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            1. No menu esquerdo "Camadas disponíveis", expanda a árvore "Base de Referência".<br>
+            2. Ative as caixas de seleção correspondentes aos limites territoriais de interesse.<br>
+            3. Ajuste a transparência da camada e confira as coordenadas SIRGAS 2000 na barra inferior.
+          </p>
+        </div>
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="flex items-center gap-2 text-cyan-700 font-bold text-sm">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V7.414A2 2 0 0015.414 6L12 2.586A2 2 0 0010.586 2H6zm5 6a1 1 0 10-2 0v3.586l-1.293-1.293a1 1 0 10-1.414 1.414l3 3a1 1 0 001.414 0l3-3a1 1 0 00-1.414-1.414L11 11.586V8z" clip-rule="evenodd"/></svg>
+            <span>Aplicação na Gestão Hídrica</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Verificação de sobreposição e conflito territorial entre demandas de uso da água e áreas protegidas (UCs e TIs), garantindo conformidade com as restrições legais da bacia.
+          </p>
+        </div>
+      </div>
+    </article>
+
+    <!-- SLIDE 09: SEMA-MT - HIDROGRAFIA 1:25.000 -->
+    <article id="slide-09" class="slide-card bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+        <div class="flex items-center gap-3">
+          <span class="px-3 py-1 bg-emerald-100 text-emerald-800 border border-emerald-300 rounded-full text-xs font-bold font-mono">SLIDE 09/16</span>
+          <span class="px-2.5 py-0.5 bg-slate-100 text-slate-700 rounded text-xs font-semibold">SEMA-MT &bull; Geoportal</span>
+        </div>
+        <span class="text-xs text-slate-500 font-mono">Escala Cartográfica 1:25.000 &bull; Drenos Artificiais</span>
+      </div>
+
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Hidrografia de Alta Precisão (1:25.000) e Drenos em Mato Grosso</h2>
+        <p class="text-slate-600 mt-2 text-base leading-relaxed">
+          Diferente das bases nacionais 1:100.000 e 1:250.000, o Geoportal SEMA-MT disponibiliza a base hidrográfica refinada na escala <strong class="text-slate-900">1:25.000</strong> e a camada de <strong class="text-slate-900">"Drenos - SEMA"</strong>, permitindo identificar canais de drenagem artificial em áreas agrícolas consolidadas.
+        </p>
+      </div>
+
+      <div class="space-y-2">
+        <div class="flex items-center justify-between text-xs text-slate-500 px-1">
+          <span class="font-medium flex items-center gap-1.5 text-emerald-700">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            Interface Real: Detalhamento da Malha 1:25.000 e Vetores Hidrográficos
+          </span>
+          <button onclick="openLightbox('./img/sharp_print_sema_hidrografia_1_25000.jpg', 'Geoportal SEMA-MT: Hidrografia 1:25.000 e Drenos')" class="text-xs font-semibold text-emerald-600 hover:text-emerald-800 transition flex items-center gap-1 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+            Clique para Ampliar em Tela Cheia (Zoom HD)
+          </button>
+        </div>
+        <div class="relative group bg-slate-900 rounded-2xl p-2 sm:p-3 border border-slate-300 shadow-md overflow-hidden cursor-zoom-in" onclick="openLightbox('./img/sharp_print_sema_hidrografia_1_25000.jpg', 'Geoportal SEMA-MT: Hidrografia 1:25.000 e Drenos')">
+          <img src="./img/sharp_print_sema_hidrografia_1_25000.jpg" alt="Hidrografia 1:25.000 SEMA-MT" class="w-full h-auto max-h-[580px] object-contain rounded-xl mx-auto transition-transform duration-300 group-hover:scale-[1.01]">
+          <div class="absolute inset-0 bg-slate-900/10 opacity-0 group-hover:opacity-100 transition flex items-center justify-center pointer-events-none">
+            <span class="px-4 py-2 rounded-full bg-slate-900/80 text-white text-xs font-semibold backdrop-blur shadow-lg flex items-center gap-2">
+              <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+              Clique para ver em resolução máxima nativa
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="flex items-center gap-2 text-emerald-700 font-bold text-sm">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/><path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"/></svg>
+            <span>O que Observar na Tela</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Rede de drenagem densa com distinção entre cursos d'água naturais perenes/intermitentes, massas d'água (lagos/represas) e canais de drenagem artificial associados à lavoura.
+          </p>
+        </div>
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="flex items-center gap-2 text-teal-700 font-bold text-sm">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/></svg>
+            <span>Passo a Passo Operacional</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            1. Ative a camada "DRENOS - SEMA" e "CURSOS D'ÁGUA".<br>
+            2. Utilize a ferramenta de medição para dimensionar faixas marginais e larguras de calha.<br>
+            3. Exporte o recorte em formato vetorial (Shapefile ou GeoJSON) pelo botão de download na barra superior.
+          </p>
+        </div>
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="flex items-center gap-2 text-cyan-700 font-bold text-sm">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V7.414A2 2 0 0015.414 6L12 2.586A2 2 0 0010.586 2H6zm5 6a1 1 0 10-2 0v3.586l-1.293-1.293a1 1 0 10-1.414 1.414l3 3a1 1 0 001.414 0l3-3a1 1 0 00-1.414-1.414L11 11.586V8z" clip-rule="evenodd"/></svg>
+            <span>Aplicação na Gestão Hídrica</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Delimitação precisa de Áreas de Preservação Permanente (APPs de nascentes e cursos d'água no CAR/PRA), fiscalização de drenagens irregulares em áreas úmidas e estudos de dinâmica hidrogeomorfológica.
+          </p>
+        </div>
+      </div>
+    </article>
+
+    <!-- SLIDE 10: SEMA-MT - OUTORGAS SIGA -->
+    <article id="slide-10" class="slide-card bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+        <div class="flex items-center gap-3">
+          <span class="px-3 py-1 bg-emerald-100 text-emerald-800 border border-emerald-300 rounded-full text-xs font-bold font-mono">SLIDE 10/16</span>
+          <span class="px-2.5 py-0.5 bg-slate-100 text-slate-700 rounded text-xs font-semibold">SEMA-MT &bull; Geoportal</span>
+        </div>
+        <span class="text-xs text-slate-500 font-mono">Outorga de Direito de Uso &bull; Sistema SIGA</span>
+      </div>
+
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Monitoramento Espacial de Outorgas do SIGA em Mato Grosso</h2>
+        <p class="text-slate-600 mt-2 text-base leading-relaxed">
+          A camada de outorgas do Sistema Integrado de Gestão Ambiental (SIGA/SEMA) mapeia todas as autorizações de captação de água superficial e subterrânea (poços tubulares) e lançamentos de efluentes deferidos no estado de Mato Grosso.
+        </p>
+      </div>
+
+      <div class="space-y-2">
+        <div class="flex items-center justify-between text-xs text-slate-500 px-1">
+          <span class="font-medium flex items-center gap-1.5 text-emerald-700">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            Interface Real: Distribuição Geográfica dos Pontos de Outorga em Mato Grosso
+          </span>
+          <button onclick="openLightbox('./img/sharp_print_sema_outorgas_siga.jpg', 'Geoportal SEMA-MT: Pontos de Outorga SIGA')" class="text-xs font-semibold text-emerald-600 hover:text-emerald-800 transition flex items-center gap-1 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+            Clique para Ampliar em Tela Cheia (Zoom HD)
+          </button>
+        </div>
+        <div class="relative group bg-slate-900 rounded-2xl p-2 sm:p-3 border border-slate-300 shadow-md overflow-hidden cursor-zoom-in" onclick="openLightbox('./img/sharp_print_sema_outorgas_siga.jpg', 'Geoportal SEMA-MT: Pontos de Outorga SIGA')">
+          <img src="./img/sharp_print_sema_outorgas_siga.jpg" alt="Pontos de Outorgas SIGA SEMA-MT" class="w-full h-auto max-h-[580px] object-contain rounded-xl mx-auto transition-transform duration-300 group-hover:scale-[1.01]">
+          <div class="absolute inset-0 bg-slate-900/10 opacity-0 group-hover:opacity-100 transition flex items-center justify-center pointer-events-none">
+            <span class="px-4 py-2 rounded-full bg-slate-900/80 text-white text-xs font-semibold backdrop-blur shadow-lg flex items-center gap-2">
+              <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+              Clique para ver em resolução máxima nativa
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="flex items-center gap-2 text-emerald-700 font-bold text-sm">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/><path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"/></svg>
+            <span>O que Observar na Tela</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Concentração densa de pontos de captação (triângulos e marcadores) nas bacias de intensa atividade agropecuária (Bacia do Teles Pires, Alto Paraguai e Médio Araguaia).
+          </p>
+        </div>
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="flex items-center gap-2 text-teal-700 font-bold text-sm">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/></svg>
+            <span>Passo a Passo Operacional</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            1. Ative a camada "OUTORGAS - SIGA" no menu temático.<br>
+            2. Utilize a ferramenta de Identificação (ícone "i" na barra superior) e clique no ponto.<br>
+            3. Visualize os atributos: número do processo, requerente, vazão máxima outorgada (m³/h e m³/dia) e finalidade de uso (irrigação, dessedentação animal, indústria ou saneamento).
+          </p>
+        </div>
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="flex items-center gap-2 text-cyan-700 font-bold text-sm">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V7.414A2 2 0 0015.414 6L12 2.586A2 2 0 0010.586 2H6zm5 6a1 1 0 10-2 0v3.586l-1.293-1.293a1 1 0 10-1.414 1.414l3 3a1 1 0 001.414 0l3-3a1 1 0 00-1.414-1.414L11 11.586V8z" clip-rule="evenodd"/></svg>
+            <span>Aplicação na Gestão Hídrica</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Avaliação do comprometimento hídrico da bacia (relação Demanda Total Outorgada / Vazão Disponível Q95%), prevenindo conflitos pelo uso da água e subsidiando a cobrança estadual.
+          </p>
+        </div>
+      </div>
+    </article>
+
+    <!-- SLIDE 11: INMET - SATÉLITE E REDE METEOROLÓGICA -->
+    <article id="slide-11" class="slide-card bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+        <div class="flex items-center gap-3">
+          <span class="px-3 py-1 bg-amber-100 text-amber-800 border border-amber-300 rounded-full text-xs font-bold font-mono">SLIDE 11/16</span>
+          <span class="px-2.5 py-0.5 bg-slate-100 text-slate-700 rounded text-xs font-semibold">INMET &bull; MAPA</span>
+        </div>
+        <span class="text-xs text-slate-500 font-mono">Satélite GOES &bull; Estações Automáticas e Convencionais</span>
+      </div>
+
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Rede de Estações Meteorológicas do INMET e Imagens de Satélite</h2>
+        <p class="text-slate-600 mt-2 text-base leading-relaxed">
+          O portal de monitoramento do Instituto Nacional de Meteorologia (INMET) integra observações de superfície com sensoriamento remoto geoestacionário (Satélite GOES-16). É possível correlacionar formações de nuvens convectivas com medições meteorológicas instantâneas em todo o estado.
+        </p>
+      </div>
+
+      <div class="space-y-2">
+        <div class="flex items-center justify-between text-xs text-slate-500 px-1">
+          <span class="font-medium flex items-center gap-1.5 text-amber-700">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            Interface Real: Mapa de Estações com Sobreposição da Imagem de Satélite Meteorológico
+          </span>
+          <button onclick="openLightbox('./img/sharp_print_inmet_mapa_satelite.jpg', 'INMET: Rede Meteorológica e Satélite GOES')" class="text-xs font-semibold text-amber-600 hover:text-amber-800 transition flex items-center gap-1 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+            Clique para Ampliar em Tela Cheia (Zoom HD)
+          </button>
+        </div>
+        <div class="relative group bg-slate-900 rounded-2xl p-2 sm:p-3 border border-slate-300 shadow-md overflow-hidden cursor-zoom-in" onclick="openLightbox('./img/sharp_print_inmet_mapa_satelite.jpg', 'INMET: Rede Meteorológica e Satélite GOES')">
+          <img src="./img/sharp_print_inmet_mapa_satelite.jpg" alt="Mapa de Estações e Satélite INMET" class="w-full h-auto max-h-[580px] object-contain rounded-xl mx-auto transition-transform duration-300 group-hover:scale-[1.01]">
+          <div class="absolute inset-0 bg-slate-900/10 opacity-0 group-hover:opacity-100 transition flex items-center justify-center pointer-events-none">
+            <span class="px-4 py-2 rounded-full bg-slate-900/80 text-white text-xs font-semibold backdrop-blur shadow-lg flex items-center gap-2">
+              <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+              Clique para ver em resolução máxima nativa
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="flex items-center gap-2 text-amber-700 font-bold text-sm">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/><path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"/></svg>
+            <span>O que Observar na Tela</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Legenda no canto superior direito: pontos verdes (Estações Automáticas), azuis (Estações Convencionais) e roxos (Pluviômetros de Parceiros). No centro, a sobreposição das bandas infravermelhas de nuvens.
+          </p>
+        </div>
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="flex items-center gap-2 text-orange-700 font-bold text-sm">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/></svg>
+            <span>Passo a Passo Operacional</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            1. No menu lateral esquerdo, selecione "Satélite" e clique em "Plotar Imagem".<br>
+            2. Ative a camada "Estações" filtrando por Entidade (INMET) e Região (Brasil / Centro-Oeste / MT).<br>
+            3. Clique sobre qualquer estação para abrir o painel detalhado de observações horárias.
+          </p>
+        </div>
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="flex items-center gap-2 text-yellow-700 font-bold text-sm">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V7.414A2 2 0 0015.414 6L12 2.586A2 2 0 0010.586 2H6zm5 6a1 1 0 10-2 0v3.586l-1.293-1.293a1 1 0 10-1.414 1.414l3 3a1 1 0 001.414 0l3-3a1 1 0 00-1.414-1.414L11 11.586V8z" clip-rule="evenodd"/></svg>
+            <span>Aplicação na Gestão Hídrica</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Previsão de curto prazo (Nowcasting) para monitoramento de frentes frias, linhas de instabilidade que provocam chuvas torrenciais e estimativa da evapotranspiração real para balanço hídrico.
+          </p>
+        </div>
+      </div>
+    </article>
+
+    <!-- SLIDE 12: INMET - GRÁFICO NOVA MARINGÁ -->
+    <article id="slide-12" class="slide-card bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+        <div class="flex items-center gap-3">
+          <span class="px-3 py-1 bg-amber-100 text-amber-800 border border-amber-300 rounded-full text-xs font-bold font-mono">SLIDE 12/16</span>
+          <span class="px-2.5 py-0.5 bg-slate-100 text-slate-700 rounded text-xs font-semibold">INMET &bull; MAPA</span>
+        </div>
+        <span class="text-xs text-slate-500 font-mono">Estação Automática A928 &bull; Nova Maringá - MT</span>
+      </div>
+
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Séries Temporais e Curvas da Estação A928 (Nova Maringá - MT)</h2>
+        <p class="text-slate-600 mt-2 text-base leading-relaxed">
+          Exemplo prático de consulta hidrometeorológica na estação automática A928 do INMET em Nova Maringá (MT). O painel gráfico plota curvas horárias de temperatura máxima, instantânea e mínima, sensação térmica, umidade relativa e precipitação.
+        </p>
+      </div>
+
+      <div class="space-y-2">
+        <div class="flex items-center justify-between text-xs text-slate-500 px-1">
+          <span class="font-medium flex items-center gap-1.5 text-amber-700">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            Interface Real: Painel de Curvas Horárias de Temperatura e Menu de Variáveis
+          </span>
+          <button onclick="openLightbox('./img/sharp_print_inmet_estacao_nova_maringa.png', 'INMET: Estação A928 (Nova Maringá - MT)')" class="text-xs font-semibold text-amber-600 hover:text-amber-800 transition flex items-center gap-1 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+            Clique para Ampliar em Tela Cheia (Zoom HD)
+          </button>
+        </div>
+        <div class="relative group bg-slate-900 rounded-2xl p-2 sm:p-3 border border-slate-300 shadow-md overflow-hidden cursor-zoom-in" onclick="openLightbox('./img/sharp_print_inmet_estacao_nova_maringa.png', 'INMET: Estação A928 (Nova Maringá - MT)')">
+          <img src="./img/sharp_print_inmet_estacao_nova_maringa.png" alt="Gráfico da Estação INMET Nova Maringá MT" class="w-full h-auto max-h-[580px] object-contain rounded-xl mx-auto transition-transform duration-300 group-hover:scale-[1.01]">
+          <div class="absolute inset-0 bg-slate-900/10 opacity-0 group-hover:opacity-100 transition flex items-center justify-center pointer-events-none">
+            <span class="px-4 py-2 rounded-full bg-slate-900/80 text-white text-xs font-semibold backdrop-blur shadow-lg flex items-center gap-2">
+              <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+              Clique para ver em resolução máxima nativa
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="flex items-center gap-2 text-amber-700 font-bold text-sm">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/><path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"/></svg>
+            <span>O que Observar na Tela</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Menu suspenso central com variáveis: Temperatura, Chuva horária, Chuva diária, Umidade, Ponto de Orvalho e Pressão Atmosférica. Botões "Gerar Tabela" e "Baixar CSV" na parte inferior.
+          </p>
+        </div>
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="flex items-center gap-2 text-orange-700 font-bold text-sm">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/></svg>
+            <span>Passo a Passo Operacional</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            1. Defina o intervalo temporal nos campos "Data Início" e "Data Fim".<br>
+            2. Selecione a variável hidrometeorológica desejada no seletor central.<br>
+            3. Clique em "Baixar CSV" para exportar a série tratada diretamente para rotinas analíticas em Python ou R.
+          </p>
+        </div>
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="flex items-center gap-2 text-yellow-700 font-bold text-sm">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V7.414A2 2 0 0015.414 6L12 2.586A2 2 0 0010.586 2H6zm5 6a1 1 0 10-2 0v3.586l-1.293-1.293a1 1 0 10-1.414 1.414l3 3a1 1 0 001.414 0l3-3a1 1 0 00-1.414-1.414L11 11.586V8z" clip-rule="evenodd"/></svg>
+            <span>Aplicação na Gestão Hídrica</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Cálculo da demanda hídrica para irrigação (evapotranspiração de referência Penman-Monteith FAO-56) e caracterização microclimática para outorga de uso consuntivo.
+          </p>
+        </div>
+      </div>
+    </article>
+
+    <!-- SLIDE 13: CEMADEN - MAPA INTERATIVO -->
+    <article id="slide-13" class="slide-card bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+        <div class="flex items-center gap-3">
+          <span class="px-3 py-1 bg-purple-100 text-purple-800 border border-purple-300 rounded-full text-xs font-bold font-mono">SLIDE 13/16</span>
+          <span class="px-2.5 py-0.5 bg-slate-100 text-slate-700 rounded text-xs font-semibold">CEMADEN &bull; MCTI</span>
+        </div>
+        <span class="text-xs text-slate-500 font-mono">Rede Observacional de Riscos &bull; PCDs Pluviométricas</span>
+      </div>
+
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Mapa Interativo da Rede Observacional de Riscos do CEMADEN</h2>
+        <p class="text-slate-600 mt-2 text-base leading-relaxed">
+          O Centro Nacional de Monitoramento e Alertas de Desastres Naturais (CEMADEN) opera a rede de Plataformas de Coleta de Dados (PCDs) voltadas para a prevenção de desastres geo-hidrológicos. O mapa interativo classifica os acumulados pluviométricos de 24 horas por classes de severidade e risco.
+        </p>
+      </div>
+
+      <div class="space-y-2">
+        <div class="flex items-center justify-between text-xs text-slate-500 px-1">
+          <span class="font-medium flex items-center gap-1.5 text-purple-700">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            Interface Real: PCDs Pluviométricas Classificadas por Acumulado de Chuva (mm/24h)
+          </span>
+          <button onclick="openLightbox('./img/sharp_print_cemaden_mapa_pcd.jpg', 'CEMADEN: Mapa Interativo de Riscos e PCDs')" class="text-xs font-semibold text-purple-600 hover:text-purple-800 transition flex items-center gap-1 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+            Clique para Ampliar em Tela Cheia (Zoom HD)
+          </button>
+        </div>
+        <div class="relative group bg-slate-900 rounded-2xl p-2 sm:p-3 border border-slate-300 shadow-md overflow-hidden cursor-zoom-in" onclick="openLightbox('./img/sharp_print_cemaden_mapa_pcd.jpg', 'CEMADEN: Mapa Interativo de Riscos e PCDs')">
+          <img src="./img/sharp_print_cemaden_mapa_pcd.jpg" alt="Mapa Interativo CEMADEN com PCDs" class="w-full h-auto max-h-[580px] object-contain rounded-xl mx-auto transition-transform duration-300 group-hover:scale-[1.01]">
+          <div class="absolute inset-0 bg-slate-900/10 opacity-0 group-hover:opacity-100 transition flex items-center justify-center pointer-events-none">
+            <span class="px-4 py-2 rounded-full bg-slate-900/80 text-white text-xs font-semibold backdrop-blur shadow-lg flex items-center gap-2">
+              <svg class="w-4 h-4 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+              Clique para ver em resolução máxima nativa
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="flex items-center gap-2 text-purple-700 font-bold text-sm">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/><path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"/></svg>
+            <span>O que Observar na Tela</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Janela flutuante "Pluviômetro - Legenda PCD's": cinza (Sem dados), verde (&lt; 10 mm), amarelo (10 a 30 mm), laranja (30 a 70 mm) e vermelho (&ge; 70 mm/24h). Painel esquerdo com camadas ativas.
+          </p>
+        </div>
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="flex items-center gap-2 text-fuchsia-700 font-bold text-sm">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/></svg>
+            <span>Passo a Passo Operacional</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            1. Acesse o Mapa Interativo da Rede Observacional.<br>
+            2. Ative as camadas "Pluviômetros_Cemaden" e "Hidrológicas_Cemaden".<br>
+            3. Filtre pelo município mato-grossense desejado na barra de pesquisa superior direita.
+          </p>
+        </div>
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="flex items-center gap-2 text-indigo-700 font-bold text-sm">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V7.414A2 2 0 0015.414 6L12 2.586A2 2 0 0010.586 2H6zm5 6a1 1 0 10-2 0v3.586l-1.293-1.293a1 1 0 10-1.414 1.414l3 3a1 1 0 001.414 0l3-3a1 1 0 00-1.414-1.414L11 11.586V8z" clip-rule="evenodd"/></svg>
+            <span>Aplicação na Gestão Hídrica</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Emissão de alertas antecipados de inundações graduais e enxurradas em municípios com histórico de vulnerabilidade, subsidiando os planos de contingência dos comitês e Defesa Civil estadual.
+          </p>
+        </div>
+      </div>
+    </article>
+
+    <!-- SLIDE 14: CEMADEN - DOWNLOAD DE DADOS -->
+    <article id="slide-14" class="slide-card bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+        <div class="flex items-center gap-3">
+          <span class="px-3 py-1 bg-purple-100 text-purple-800 border border-purple-300 rounded-full text-xs font-bold font-mono">SLIDE 14/16</span>
+          <span class="px-2.5 py-0.5 bg-slate-100 text-slate-700 rounded text-xs font-semibold">CEMADEN &bull; MCTI</span>
+        </div>
+        <span class="text-xs text-slate-500 font-mono">Download de Dados Operacionais &bull; Radares e PCDs</span>
+      </div>
+
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Módulo de Download de Dados Operacionais do CEMADEN</h2>
+        <p class="text-slate-600 mt-2 text-base leading-relaxed">
+          O menu suspenso <strong class="text-slate-900">"Download de Dados"</strong> viabiliza a extração direta dos registros pluviométricos brutos de estações do CEMADEN, permitindo a correlação entre episódios de precipitação extrema acumulada e o tempo de resposta hidrológica das bacias hidrográficas.
+        </p>
+      </div>
+
+      <div class="space-y-2">
+        <div class="flex items-center justify-between text-xs text-slate-500 px-1">
+          <span class="font-medium flex items-center gap-1.5 text-purple-700">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            Interface Real: Menu de Download de Radares, Estações Pluviométricas e Hidrológicas
+          </span>
+          <button onclick="openLightbox('./img/sharp_print_cemaden_download_pcd.jpg', 'CEMADEN: Download de Dados Operacionais')" class="text-xs font-semibold text-purple-600 hover:text-purple-800 transition flex items-center gap-1 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+            Clique para Ampliar em Tela Cheia (Zoom HD)
+          </button>
+        </div>
+        <div class="relative group bg-slate-900 rounded-2xl p-2 sm:p-3 border border-slate-300 shadow-md overflow-hidden cursor-zoom-in" onclick="openLightbox('./img/sharp_print_cemaden_download_pcd.jpg', 'CEMADEN: Download de Dados Operacionais')">
+          <img src="./img/sharp_print_cemaden_download_pcd.jpg" alt="Menu de Download de Dados CEMADEN" class="w-full h-auto max-h-[580px] object-contain rounded-xl mx-auto transition-transform duration-300 group-hover:scale-[1.01]">
+          <div class="absolute inset-0 bg-slate-900/10 opacity-0 group-hover:opacity-100 transition flex items-center justify-center pointer-events-none">
+            <span class="px-4 py-2 rounded-full bg-slate-900/80 text-white text-xs font-semibold backdrop-blur shadow-lg flex items-center gap-2">
+              <svg class="w-4 h-4 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+              Clique para ver em resolução máxima nativa
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="flex items-center gap-2 text-purple-700 font-bold text-sm">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/><path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"/></svg>
+            <span>O que Observar na Tela</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Menu suspenso com as categorias de exportação: "Radares", "Estações Pluviométricas", "Estações Hidrológicas", "Estações Acqua" e "Estações Geotécnicas".
+          </p>
+        </div>
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="flex items-center gap-2 text-fuchsia-700 font-bold text-sm">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/></svg>
+            <span>Passo a Passo Operacional</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            1. No menu superior da barra de navegação, clique em "Download de Dados".<br>
+            2. Selecione a tipologia de estação desejada.<br>
+            3. Defina a unidade federativa (MT), o município e o período temporal para descarregar o arquivo de medições.
+          </p>
+        </div>
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="flex items-center gap-2 text-indigo-700 font-bold text-sm">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V7.414A2 2 0 0015.414 6L12 2.586A2 2 0 0010.586 2H6zm5 6a1 1 0 10-2 0v3.586l-1.293-1.293a1 1 0 10-1.414 1.414l3 3a1 1 0 001.414 0l3-3a1 1 0 00-1.414-1.414L11 11.586V8z" clip-rule="evenodd"/></svg>
+            <span>Aplicação na Gestão Hídrica</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Determinação de chuvas intensas (curvas IDF) e calibração de hidrogramas de cheia unitários para projetos de drenagem urbana e dimensionamento de vertedouros de barramentos em MT.
+          </p>
+        </div>
+      </div>
+    </article>
+
+    <!-- SLIDE 15: MATRIZ COMPARATIVA -->
+    <section id="slide-15" class="slide-card bg-white rounded-3xl p-8 sm:p-10 shadow-sm border border-slate-200 space-y-6">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+        <div class="flex items-center gap-3">
+          <span class="px-3 py-1 bg-blue-100 text-blue-800 border border-blue-300 rounded-full text-xs font-bold font-mono">SLIDE 15/16</span>
+          <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Síntese Técnico-Operacional</span>
+        </div>
+        <span class="text-xs font-medium text-slate-400">Interoperabilidade e Protocolo Integrado</span>
+      </div>
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Matriz Comparativa dos Sistemas de Informação Hídrica</h2>
+        <p class="text-slate-600 mt-2 text-base leading-relaxed">
+          Quadro sinóptico estruturado para orientar técnicos de órgãos ambientais, consultores e comitês de bacia na escolha do sistema adequado para cada etapa do estudo de recursos hídricos:
+        </p>
+      </div>
+      <div class="overflow-x-auto rounded-2xl border border-slate-200 shadow-sm">
+        <table class="w-full text-left text-xs md:text-sm border-collapse">
+          <thead>
+            <tr class="bg-slate-900 text-white">
+              <th class="p-3.5 font-bold border-b border-slate-800">Sistema / Órgão</th>
+              <th class="p-3.5 font-bold border-b border-slate-800">Escala de Atuação</th>
+              <th class="p-3.5 font-bold border-b border-slate-800">Dados Principais</th>
+              <th class="p-3.5 font-bold border-b border-slate-800">Periodicidade / Atualização</th>
+              <th class="p-3.5 font-bold border-b border-slate-800">Formatos de Exportação</th>
+              <th class="p-3.5 font-bold border-b border-slate-800">Uso na Gestão de RH</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200">
+            <tr class="hover:bg-slate-50 transition">
+              <td class="p-3.5 font-bold text-cyan-900 bg-cyan-50/50">SNIRH (HidroWeb) &bull; ANA</td>
+              <td class="p-3.5">Nacional / Bacias Federais</td>
+              <td class="p-3.5">Vazão (Q), cota (H), chuva diária, sedimentos e qualidade da água</td>
+              <td class="p-3.5">Diária / Séries Históricas decenais</td>
+              <td class="p-3.5 font-mono text-xs">TXT, MDB, CSV, API REST</td>
+              <td class="p-3.5">Outorga federal, curvas Q95% e Q7,10, balanço hídrico nacional</td>
+            </tr>
+            <tr class="hover:bg-slate-50 transition">
+              <td class="p-3.5 font-bold text-emerald-900 bg-emerald-50/50">Geoportal SEMA-MT</td>
+              <td class="p-3.5">Estadual (Mato Grosso)</td>
+              <td class="p-3.5">Hidrografia 1:25.000, drenos artificiais, pontos de outorga SIGA, CAR</td>
+              <td class="p-3.5">Mensal / Contínua institucional</td>
+              <td class="p-3.5 font-mono text-xs">Shapefile, GeoJSON, KML, WMS</td>
+              <td class="p-3.5">Outorga estadual, fiscalização de drenos, APPs e zoneamento ambiental</td>
+            </tr>
+            <tr class="hover:bg-slate-50 transition">
+              <td class="p-3.5 font-bold text-amber-900 bg-amber-50/50">INMET &bull; MAPA</td>
+              <td class="p-3.5">Nacional / Superfície</td>
+              <td class="p-3.5">Temperatura, umidade, vento, radiação, chuva horária e satélite GOES</td>
+              <td class="p-3.5">Horária / Quase em tempo real</td>
+              <td class="p-3.5 font-mono text-xs">CSV, Gráficos PNG, Tabelas</td>
+              <td class="p-3.5">Evapotranspiração, demandas de irrigação e monitoramento de secas</td>
+            </tr>
+            <tr class="hover:bg-slate-50 transition">
+              <td class="p-3.5 font-bold text-purple-900 bg-purple-50/50">CEMADEN &bull; MCTI</td>
+              <td class="p-3.5">Nacional / Municípios Vulneráveis</td>
+              <td class="p-3.5">Precipitação acumulada (1h a 96h), níveis fluviométricos e radares</td>
+              <td class="p-3.5">A cada 10 a 60 minutos (Telemetria)</td>
+              <td class="p-3.5 font-mono text-xs">CSV, Mapas Interativos, Shapefile</td>
+              <td class="p-3.5">Alerta de cheias/inundações, gestão de risco e defesa civil de MT</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SLIDE 16: REFERÊNCIAS ABNT E DECLARAÇÃO DE IA -->
+    <section id="referencias" class="slide-card bg-white rounded-3xl p-8 sm:p-10 shadow-sm border border-slate-200 space-y-8">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+        <div class="flex items-center gap-3">
+          <span class="px-3 py-1 bg-slate-900 text-white rounded-full text-xs font-bold font-mono">SLIDE 16/16</span>
+          <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Normalização Científica &bull; ABNT NBR 6023</span>
+        </div>
+        <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">Integridade Acadêmica</span>
+      </div>
+
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Referências Normativas e Bibliográficas</h2>
+        <p class="text-slate-600 mt-2 text-base leading-relaxed">
+          Em rigorosa conformidade com as diretrizes da Associação Brasileira de Normas Técnicas (<strong class="text-slate-900">ABNT NBR 6023</strong>), os títulos das obras e publicações constam em <strong>negrito</strong>:
+        </p>
+      </div>
+
+      <!-- LISTA ABNT COM TÍTULO EM NEGRITO -->
+      <div class="space-y-4 text-xs md:text-sm text-slate-700 bg-slate-50 p-6 rounded-2xl border border-slate-200 leading-relaxed font-sans">
+        <p class="pl-4 -indent-4">
+          AGÊNCIA NACIONAL DE ÁGUAS E SANEAMENTO BÁSICO (ANA). <strong>HidroWeb v3.3: Sistemas de Informações Hidrológicas</strong>. Brasília, DF: ANA, 2026. Disponível em: &lt;https://www.snirh.gov.br/hidroweb&gt;. Acesso em: 29 nov. 2026.
+        </p>
+        <p class="pl-4 -indent-4">
+          AGÊNCIA NACIONAL DE ÁGUAS E SANEAMENTO BÁSICO (ANA). <strong>Relatório de Conjuntura dos Recursos Hídricos no Brasil 2024: Informe Anual</strong>. Brasília, DF: ANA, 2024. 112 p.
+        </p>
+        <p class="pl-4 -indent-4">
+          BRASIL. <strong>Lei Federal nº 9.433, de 8 de janeiro de 1997</strong>. Institui a Política Nacional de Recursos Hídricos, cria o Sistema Nacional de Gerenciamento de Recursos Hídricos e dá outras providências. Brasília, DF: Presidência da República, 1997.
+        </p>
+        <p class="pl-4 -indent-4">
+          CENTRO NACIONAL DE MONITORAMENTO E ALERTAS DE DESASTRES NATURAIS (CEMADEN). <strong>Mapa Interativo da Rede Observacional para Monitoramento de Risco de Desastres Naturais</strong>. São José dos Campos: MCTI/CEMADEN, 2026. Disponível em: &lt;http://www.cemaden.gov.br/mapainterativo&gt;. Acesso em: 29 nov. 2026.
+        </p>
+        <p class="pl-4 -indent-4">
+          INSTITUTO NACIONAL DE METEOROLOGIA (INMET). <strong>Rede de Estações Meteorológicas Automáticas e Convencionais: Painel de Observações</strong>. Brasília, DF: MAPA/INMET, 2026. Disponível em: &lt;https://tempo.inmet.gov.br&gt;. Acesso em: 29 nov. 2026.
+        </p>
+        <p class="pl-4 -indent-4">
+          MATO GROSSO. <strong>Lei Estadual nº 6.945, de 5 de novembro de 1997</strong>. Dispõe sobre a Política Estadual de Recursos Hídricos, institui o Sistema Estadual de Gerenciamento de Recursos Hídricos e dá outras providências. Cuiabá, MT: Assembleia Legislativa do Estado de Mato Grosso, 1997.
+        </p>
+        <p class="pl-4 -indent-4">
+          SEMA-MT. <strong>Geoportal SEMA-MT: Infraestrutura de Dados Espaciais do Estado de Mato Grosso</strong>. Cuiabá: Secretaria de Estado de Meio Ambiente, 2026. Disponível em: &lt;http://geoportal.sema.mt.gov.br&gt;. Acesso em: 29 nov. 2026.
+        </p>
+        <p class="pl-4 -indent-4">
+          TUCCI, C. E. M. <strong>Hidrologia: ciência e aplicação</strong>. 4. ed. Porto Alegre: Editora da UFRGS / ABRH, 2013. 943 p.
+        </p>
+      </div>
+
+      <!-- DECLARAÇÃO FORMAL DE USO DE INTELIGÊNCIA ARTIFICIAL -->
+      <div class="bg-gradient-to-r from-blue-50 via-indigo-50 to-cyan-50 p-6 rounded-2xl border border-blue-200/80 space-y-3">
+        <div class="flex items-center gap-2 text-blue-900 font-extrabold text-sm uppercase tracking-wide">
+          <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span>Declaração de Transparência e Uso de Ferramentas de Inteligência Artificial</span>
+        </div>
+        <p class="text-xs md:text-sm text-slate-700 leading-relaxed text-justify">
+          Em estrito cumprimento aos padrões éticos e às diretrizes de integridade científica da <strong>CAPES</strong> e da <strong>UNEMAT</strong>, declara-se que ferramentas de <strong>Inteligência Artificial Generativa</strong> foram utilizadas pelos autores e orientadora exclusivamente como instrumento de apoio computacional à formatação de código HTML/Tailwind CSS, estruturação automatizada de slides em Python e organização de metadados das telas públicas. A formulação conceitual, as análises de gestão hídrica, a interpretação técnica e a validação científica de todas as informações são de responsabilidade integral dos autores e da docente orientadora.
+        </p>
+        <div class="pt-2 text-xs text-slate-500 font-mono">
+          Citação ABNT da Ferramenta de Apoio: GOOGLE. <strong>Antigravity: Large Language Model & Autonomous Agent Environment</strong>. Mountain View, CA: Google DeepMind, 2026.
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- RODAPÉ INSTITUCIONAL -->
+  <footer class="bg-slate-900 text-slate-400 py-10 mt-16 border-t border-slate-800 text-center text-xs space-y-2 no-print">
+    <div class="max-w-7xl mx-auto px-4">
+      <p class="font-bold text-slate-200 text-sm">PROFÁGUA &bull; Mestrado Profissional em Rede Nacional em Gestão e Regulação de Recursos Hídricos</p>
+      <p>Universidade do Estado de Mato Grosso (UNEMAT) &bull; Polo Cáceres &bull; Coordenação de Aperfeiçoamento de Pessoal de Nível Superior (CAPES)</p>
+      <p class="text-slate-500 pt-2">Produto Educacional e Tecnológico (PTE) &bull; Desenvolvido por Ana Eva Rezende Kumakura & Daniel Mateus Guia da Costa &bull; Orientação: Prof.ª Dr.ª Solange Aparecida Arrolho da Silva</p>
+    </div>
+  </footer>
+
+  <!-- SCRIPT PARA CONTROLE DO LIGHTBOX / ZOOM -->
+  <script>
+    let isZoomed = false;
+
+    function openLightbox(src, caption) {
+      const modal = document.getElementById('lightbox');
+      const img = document.getElementById('lightbox-img');
+      const cap = document.getElementById('lightbox-caption');
+      img.src = src;
+      cap.textContent = caption;
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      isZoomed = false;
+      updateZoomStyles();
+    }
+
+    function closeLightbox(event) {
+      if (event && event.target && event.target.id === 'lightbox-img') return;
+      const modal = document.getElementById('lightbox');
+      modal.classList.remove('active');
+      document.body.style.overflow = 'auto';
+    }
+
+    function toggleZoom() {
+      isZoomed = !isZoomed;
+      updateZoomStyles();
+    }
+
+    function updateZoomStyles() {
+      const img = document.getElementById('lightbox-img');
+      const text = document.getElementById('zoom-text');
+      if (isZoomed) {
+        img.style.maxHeight = 'none';
+        img.style.maxWidth = 'none';
+        img.style.width = '100%';
+        img.classList.remove('cursor-zoom-in');
+        img.classList.add('cursor-zoom-out');
+        text.textContent = 'Ajustar à Tela';
+      } else {
+        img.style.maxHeight = '80vh';
+        img.style.maxWidth = '100%';
+        img.style.width = 'auto';
+        img.classList.remove('cursor-zoom-out');
+        img.classList.add('cursor-zoom-in');
+        text.textContent = 'Zoom 100%';
+      }
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeLightbox();
+      }
+    });
+  </script>
+</body>
+</html>
