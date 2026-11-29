@@ -1,7 +1,7 @@
 # Cartilha: Sistemas de Informação sobre Recursos Hídricos e Hidrometeorologia
 ### Guia Prático Operacional: SNIRH (HidroWeb), Geoportal SEMA-MT, INMET e CEMADEN
 
-Produto Educacional e Tecnológico (PTE) desenvolvido no âmbito do **Mestrado Profissional em Rede Nacional em Gestão e Regulação de Recursos Hídricos (PROFÁGUA)**, Polo Universidade do Estado de Mato Grosso (**UNEMAT / Cáceres - MT**), vinculado à **CAPES**.
+Produto Educacional e Tecnológico (PTE) desenvolvido no âmbito do **Mestrado Profissional em Rede Nacional em Gestão e Regulação de Recursos Hídricos (PROFÁGUA)**, Polo Universidade do Estado de Mato Grosso (**UNEMAT / Polo Cuiabá - MT**), vinculado à **CAPES**.
 
 ---
 
