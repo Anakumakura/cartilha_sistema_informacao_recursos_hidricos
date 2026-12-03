@@ -17,10 +17,11 @@ Foram integradas as capturas de tela reais dos sistemas públicos oficiais, orga
 
 ---
 
-## 2. Acesso à Nova Versão Digital Completa
+## 2. Acesso à Nova Versão Digital Completa (Link Oficial Permanente)
 
-A cartilha completa foi atualizada e está disponível diretamente em:
-* **[cartilha_profagua_recursos_hidricos.html](file:///C:/Users/ANAEV/.gemini/antigravity/brain/e98ec86f-8025-4050-9969-563ef45e7402/cartilha_profagua_recursos_hidricos.html)**
+A cartilha interativa oficial está publicada permanentemente em:
+* 🌐 **Link Público Oficial (GitHub Pages):** **[https://anakumakura.github.io/cartilha_sistema_informacao_recursos_hidricos/](https://anakumakura.github.io/cartilha_sistema_informacao_recursos_hidricos/)**
+* 📁 **Versão Local Offline:** **[cartilha_profagua_recursos_hidricos.html](file:///C:/MESTRADO_PROFAGUA_2026/INSTRUMENTOS_PARA_GEST%C3%83O_DE_RECURSOS_HIDRICOS_SOLANGE_ARROLHO/PRODUTO/cartilha_profagua_recursos_hidricos.html)**
 
 ### Recursos da Nova Versão:
 1. **Design de Publicação Científica:** Layout clean com tipografia *Plus Jakarta Sans* e paleta temática de recursos hídricos.
