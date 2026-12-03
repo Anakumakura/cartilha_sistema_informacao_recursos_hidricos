@@ -86,6 +86,7 @@
       </div>
       <div class="flex items-center gap-2">
         <a href="#sumario" class="hidden sm:inline-flex px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Sumário</a>
+        <a href="#sistemas-ana" class="hidden md:inline-flex px-3 py-1.5 text-xs font-bold rounded-lg bg-cyan-50 hover:bg-cyan-100 text-cyan-800 border border-cyan-200 transition">Sistemas ANA</a>
         <a href="#referencias" class="hidden sm:inline-flex px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Referências ABNT</a>
         <button onclick="window.print()" class="px-3.5 py-1.5 text-xs font-bold rounded-lg bg-cyan-600 hover:bg-cyan-700 text-white shadow-sm shadow-cyan-600/30 transition flex items-center gap-1.5">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
@@ -146,7 +147,10 @@
           <span class="w-3 h-3 rounded-full bg-emerald-500 animate-pulse"></span>
           <h2 class="text-base font-extrabold text-slate-900 tracking-tight">Acesso Rápido Direto aos Portais Governamentais Oficiais</h2>
         </div>
-        <span class="text-xs text-slate-500">Clique para abrir diretamente o sistema oficial em nova aba</span>
+        <div class="flex items-center gap-3">
+          <span class="text-xs text-slate-500 hidden md:inline">Clique para abrir o sistema oficial</span>
+          <a href="#sistemas-ana" class="text-xs font-bold text-blue-700 hover:text-blue-900 bg-blue-50 hover:bg-blue-100 px-3 py-1 rounded-full border border-blue-200 transition">Ver todos os 13 Sistemas da ANA &darr;</a>
+        </div>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         <a href="https://www.snirh.gov.br/hidroweb" target="_blank" rel="noopener noreferrer" class="group p-3.5 rounded-xl bg-cyan-50/60 hover:bg-cyan-100/80 border border-cyan-200/80 hover:border-cyan-400 transition flex items-center justify-between">
@@ -215,36 +219,40 @@
           <span class="w-6 h-6 rounded-md bg-cyan-600 text-white text-xs font-bold flex items-center justify-center flex-shrink-0">07</span>
           <span class="truncate">SNIRH: API Restful</span>
         </a>
-        <a href="#slide-08" class="p-3 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200/80 hover:border-emerald-300 transition text-slate-700 hover:text-emerald-900 font-medium flex items-center gap-2">
-          <span class="w-6 h-6 rounded-md bg-emerald-600 text-white text-xs font-bold flex items-center justify-center flex-shrink-0">08</span>
-          <span class="truncate">SEMA-MT: Base de Referência</span>
+        <a href="#sistemas-ana" class="p-3 rounded-xl bg-cyan-50/70 hover:bg-cyan-100 border border-cyan-300 hover:border-cyan-400 transition text-cyan-950 font-semibold flex items-center gap-2 shadow-xs">
+          <span class="w-6 h-6 rounded-md bg-blue-700 text-white text-xs font-bold flex items-center justify-center flex-shrink-0">08</span>
+          <span class="truncate">SNIRH: Todos os Sistemas ANA</span>
         </a>
         <a href="#slide-09" class="p-3 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200/80 hover:border-emerald-300 transition text-slate-700 hover:text-emerald-900 font-medium flex items-center gap-2">
           <span class="w-6 h-6 rounded-md bg-emerald-600 text-white text-xs font-bold flex items-center justify-center flex-shrink-0">09</span>
-          <span class="truncate">SEMA-MT: Hidrografia 1:25.000</span>
+          <span class="truncate">SEMA-MT: Base de Referência</span>
         </a>
         <a href="#slide-10" class="p-3 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200/80 hover:border-emerald-300 transition text-slate-700 hover:text-emerald-900 font-medium flex items-center gap-2">
           <span class="w-6 h-6 rounded-md bg-emerald-600 text-white text-xs font-bold flex items-center justify-center flex-shrink-0">10</span>
-          <span class="truncate">SEMA-MT: Outorgas SIGA</span>
+          <span class="truncate">SEMA-MT: Hidrografia 1:25.000</span>
         </a>
-        <a href="#slide-11" class="p-3 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200/80 hover:border-amber-300 transition text-slate-700 hover:text-amber-900 font-medium flex items-center gap-2">
-          <span class="w-6 h-6 rounded-md bg-amber-600 text-white text-xs font-bold flex items-center justify-center flex-shrink-0">11</span>
-          <span class="truncate">INMET: Satélite e Estações</span>
+        <a href="#slide-11" class="p-3 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200/80 hover:border-emerald-300 transition text-slate-700 hover:text-emerald-900 font-medium flex items-center gap-2">
+          <span class="w-6 h-6 rounded-md bg-emerald-600 text-white text-xs font-bold flex items-center justify-center flex-shrink-0">11</span>
+          <span class="truncate">SEMA-MT: Outorgas SIGA</span>
         </a>
         <a href="#slide-12" class="p-3 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200/80 hover:border-amber-300 transition text-slate-700 hover:text-amber-900 font-medium flex items-center gap-2">
           <span class="w-6 h-6 rounded-md bg-amber-600 text-white text-xs font-bold flex items-center justify-center flex-shrink-0">12</span>
-          <span class="truncate">INMET: Gráficos Nova Maringá</span>
+          <span class="truncate">INMET: Satélite e Estações</span>
         </a>
-        <a href="#slide-13" class="p-3 rounded-xl bg-slate-50 hover:bg-purple-50 border border-slate-200/80 hover:border-purple-300 transition text-slate-700 hover:text-purple-900 font-medium flex items-center gap-2">
-          <span class="w-6 h-6 rounded-md bg-purple-600 text-white text-xs font-bold flex items-center justify-center flex-shrink-0">13</span>
-          <span class="truncate">CEMADEN: Mapa PCDs e Risco</span>
+        <a href="#slide-13" class="p-3 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200/80 hover:border-amber-300 transition text-slate-700 hover:text-amber-900 font-medium flex items-center gap-2">
+          <span class="w-6 h-6 rounded-md bg-amber-600 text-white text-xs font-bold flex items-center justify-center flex-shrink-0">13</span>
+          <span class="truncate">INMET: Gráficos Nova Maringá</span>
         </a>
         <a href="#slide-14" class="p-3 rounded-xl bg-slate-50 hover:bg-purple-50 border border-slate-200/80 hover:border-purple-300 transition text-slate-700 hover:text-purple-900 font-medium flex items-center gap-2">
           <span class="w-6 h-6 rounded-md bg-purple-600 text-white text-xs font-bold flex items-center justify-center flex-shrink-0">14</span>
+          <span class="truncate">CEMADEN: Mapa PCDs e Risco</span>
+        </a>
+        <a href="#slide-15" class="p-3 rounded-xl bg-slate-50 hover:bg-purple-50 border border-slate-200/80 hover:border-purple-300 transition text-slate-700 hover:text-purple-900 font-medium flex items-center gap-2">
+          <span class="w-6 h-6 rounded-md bg-purple-600 text-white text-xs font-bold flex items-center justify-center flex-shrink-0">15</span>
           <span class="truncate">CEMADEN: Downloads de Chuva</span>
         </a>
-        <a href="#slide-15" class="p-3 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200/80 hover:border-blue-300 transition text-slate-700 hover:text-blue-900 font-medium flex items-center gap-2">
-          <span class="w-6 h-6 rounded-md bg-blue-600 text-white text-xs font-bold flex items-center justify-center flex-shrink-0">15</span>
+        <a href="#slide-16" class="p-3 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200/80 hover:border-blue-300 transition text-slate-700 hover:text-blue-900 font-medium flex items-center gap-2">
+          <span class="w-6 h-6 rounded-md bg-blue-600 text-white text-xs font-bold flex items-center justify-center flex-shrink-0">16</span>
           <span class="truncate">Matriz Comparativa</span>
         </a>
       </div>
@@ -254,7 +262,7 @@
     <section class="slide-card bg-white rounded-3xl p-8 sm:p-10 shadow-sm border border-slate-200 space-y-6">
       <div class="flex items-center justify-between border-b border-slate-100 pb-4">
         <div class="flex items-center gap-3">
-          <span class="px-3 py-1 bg-blue-50 text-blue-700 border border-blue-200 rounded-full text-xs font-bold font-mono">SLIDE 02/16</span>
+          <span class="px-3 py-1 bg-blue-50 text-blue-700 border border-blue-200 rounded-full text-xs font-bold font-mono">SLIDE 02/17</span>
           <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Marco Regulatório e Conceitual</span>
         </div>
         <span class="text-xs font-medium text-slate-400">Lei Federal nº 9.433/1997 &bull; Lei Estadual nº 6.945/1997</span>
@@ -288,7 +296,7 @@
     <section class="slide-card bg-white rounded-3xl p-8 sm:p-10 shadow-sm border border-slate-200 space-y-6">
       <div class="flex items-center justify-between border-b border-slate-100 pb-4">
         <div class="flex items-center gap-3">
-          <span class="px-3 py-1 bg-indigo-50 text-indigo-700 border border-indigo-200 rounded-full text-xs font-bold font-mono">SLIDE 03/16</span>
+          <span class="px-3 py-1 bg-indigo-50 text-indigo-700 border border-indigo-200 rounded-full text-xs font-bold font-mono">SLIDE 03/17</span>
           <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Interoperabilidade e Escalas</span>
         </div>
         <span class="text-xs font-medium text-slate-400">Federação &bull; Estado &bull; Meteorologia &bull; Alertas</span>
@@ -343,7 +351,7 @@
     <article id="slide-04" class="slide-card bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200 space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
         <div class="flex items-center gap-3">
-          <span class="px-3 py-1 bg-cyan-100 text-cyan-800 border border-cyan-300 rounded-full text-xs font-bold font-mono">SLIDE 04/16</span>
+          <span class="px-3 py-1 bg-cyan-100 text-cyan-800 border border-cyan-300 rounded-full text-xs font-bold font-mono">SLIDE 04/17</span>
           <span class="px-2.5 py-0.5 bg-slate-100 text-slate-700 rounded text-xs font-semibold">SNIRH &bull; ANA</span>
         </div>
         <div class="flex items-center gap-2">
@@ -422,7 +430,7 @@
     <article id="slide-05" class="slide-card bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200 space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
         <div class="flex items-center gap-3">
-          <span class="px-3 py-1 bg-cyan-100 text-cyan-800 border border-cyan-300 rounded-full text-xs font-bold font-mono">SLIDE 05/16</span>
+          <span class="px-3 py-1 bg-cyan-100 text-cyan-800 border border-cyan-300 rounded-full text-xs font-bold font-mono">SLIDE 05/17</span>
           <span class="px-2.5 py-0.5 bg-slate-100 text-slate-700 rounded text-xs font-semibold">SNIRH &bull; ANA</span>
         </div>
         <div class="flex items-center gap-2">
@@ -499,7 +507,7 @@
     <article id="slide-06" class="slide-card bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200 space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
         <div class="flex items-center gap-3">
-          <span class="px-3 py-1 bg-cyan-100 text-cyan-800 border border-cyan-300 rounded-full text-xs font-bold font-mono">SLIDE 06/16</span>
+          <span class="px-3 py-1 bg-cyan-100 text-cyan-800 border border-cyan-300 rounded-full text-xs font-bold font-mono">SLIDE 06/17</span>
           <span class="px-2.5 py-0.5 bg-slate-100 text-slate-700 rounded text-xs font-semibold">SNIRH &bull; ANA</span>
         </div>
         <div class="flex items-center gap-2">
@@ -576,7 +584,7 @@
     <article id="slide-07" class="slide-card bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200 space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
         <div class="flex items-center gap-3">
-          <span class="px-3 py-1 bg-cyan-100 text-cyan-800 border border-cyan-300 rounded-full text-xs font-bold font-mono">SLIDE 07/16</span>
+          <span class="px-3 py-1 bg-cyan-100 text-cyan-800 border border-cyan-300 rounded-full text-xs font-bold font-mono">SLIDE 07/17</span>
           <span class="px-2.5 py-0.5 bg-slate-100 text-slate-700 rounded text-xs font-semibold">SNIRH &bull; ANA</span>
         </div>
         <div class="flex items-center gap-2">
@@ -649,11 +657,247 @@
       </div>
     </article>
 
-    <!-- SLIDE 08: SEMA-MT - BASE DE REFERÊNCIA -->
-    <article id="slide-08" class="slide-card bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200 space-y-6">
+    
+    <!-- SLIDE 08: CATÁLOGO COMPLETO DE SISTEMAS DO SNIRH / ANA -->
+    <section id="sistemas-ana" class="slide-card bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-cyan-200 space-y-8 relative overflow-hidden">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+        <div class="flex items-center gap-3">
+          <span class="px-3 py-1 bg-blue-100 text-blue-900 border border-blue-300 rounded-full text-xs font-bold font-mono">SLIDE 08/17</span>
+          <span class="px-2.5 py-0.5 bg-cyan-50 text-cyan-800 border border-cyan-200 rounded text-xs font-bold">DIRETÓRIO OFICIAL &bull; SNIRH / ANA</span>
+        </div>
+        <a href="https://www.snirh.gov.br/portal/snirh/snirh-1/sistemas" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold shadow-sm transition hover:scale-105">
+          <span>Abrir Portal de Sistemas SNIRH</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        </a>
+      </div>
+
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Ecossistema Completo de Sistemas do SNIRH (ANA)</h2>
+        <p class="text-slate-600 mt-2 text-base leading-relaxed">
+          Além do HidroWeb, o <strong class="text-slate-900">Sistema Nacional de Informações sobre Recursos Hídricos (SNIRH)</strong> reúne um conjunto integrado de ferramentas computacionais, aplicativos desktop, portais de telemetria e geoserviços mantidos pela <strong class="text-slate-900">Agência Nacional de Águas e Saneamento Básico (ANA)</strong>. Clique diretamente nos cartões abaixo para acessar cada plataforma ou baixar os instaladores oficiais:
+        </p>
+      </div>
+
+      <!-- EIXO 1: GESTÃO E ANÁLISE DE DADOS HIDROLÓGICOS -->
+      <div class="space-y-4">
+        <div class="flex items-center gap-2 text-sm font-extrabold uppercase tracking-wider text-cyan-900 border-l-4 border-cyan-600 pl-3">
+          <span>1. Gestão, Telemetria e Análise de Dados Hidrológicos</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- HidroWeb -->
+          <div class="p-5 rounded-2xl bg-slate-50 hover:bg-cyan-50/50 border border-slate-200 hover:border-cyan-300 transition flex flex-col justify-between space-y-3">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-cyan-100 text-cyan-800">Web / Séries Históricas</span>
+                <span class="text-[11px] text-slate-400 font-mono">Público Geral</span>
+              </div>
+              <h3 class="font-extrabold text-slate-900 text-base">HidroWeb v3.3</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">Visualização cartográfica e download de séries históricas de vazão, cota, chuva, sedimentos e qualidade da água da Rede Hidrometeorológica Nacional.</p>
+            </div>
+            <a href="https://www.snirh.gov.br/hidroweb/apresentacao" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between w-full px-3 py-2 rounded-xl bg-white hover:bg-cyan-600 text-cyan-800 hover:text-white border border-cyan-200 text-xs font-bold transition shadow-xs">
+              <span>Acessar Sistema</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            </a>
+          </div>
+
+          <!-- Sistema Hidro -->
+          <div class="p-5 rounded-2xl bg-slate-50 hover:bg-cyan-50/50 border border-slate-200 hover:border-cyan-300 transition flex flex-col justify-between space-y-3">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-800">Desktop / Instalador</span>
+                <span class="text-[11px] text-slate-400 font-mono">Público Geral</span>
+              </div>
+              <h3 class="font-extrabold text-slate-900 text-base">Sistema HIDRO</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">Software oficial de gestão de bancos de dados hidrológicos locais, cálculo de curvas-chave, consistência fluviométrica e rotina operacional.</p>
+            </div>
+            <a href="https://www.snirh.gov.br/hidroweb/download" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between w-full px-3 py-2 rounded-xl bg-white hover:bg-blue-600 text-blue-800 hover:text-white border border-blue-200 text-xs font-bold transition shadow-xs">
+              <span>Baixar Instalador Oficial</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            </a>
+          </div>
+
+          <!-- Sistema SIADH -->
+          <div class="p-5 rounded-2xl bg-slate-50 hover:bg-cyan-50/50 border border-slate-200 hover:border-cyan-300 transition flex flex-col justify-between space-y-3">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-800">Desktop / Estatística</span>
+                <span class="text-[11px] text-slate-400 font-mono">Público Geral</span>
+              </div>
+              <h3 class="font-extrabold text-slate-900 text-base">Sistema SIADH</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">Sistema para Análise de Dados Hidrológicos voltado ao cálculo de vazões máximas, mínimas (Q7,10), curvas de permanência (Q95%) e regionalização.</p>
+            </div>
+            <a href="https://ana-snirh.s3.sa-east-1.amazonaws.com/siadh-instala/Instalador_SIADH.zip" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between w-full px-3 py-2 rounded-xl bg-white hover:bg-blue-600 text-blue-800 hover:text-white border border-blue-200 text-xs font-bold transition shadow-xs">
+              <span>Baixar Instalador (.ZIP)</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            </a>
+          </div>
+
+          <!-- Monitoramento Hidrológico / Hidrotelemetria -->
+          <div class="p-5 rounded-2xl bg-slate-50 hover:bg-cyan-50/50 border border-slate-200 hover:border-cyan-300 transition flex flex-col justify-between space-y-3">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">Tempo Real / PCDs</span>
+                <span class="text-[11px] text-slate-400 font-mono">Público Geral</span>
+              </div>
+              <h3 class="font-extrabold text-slate-900 text-base">Monitoramento Hidrológico (Hidrotelemetria)</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">Gestão e análise dos dados oriundos de estações telemétricas automatizadas em tempo real para acompanhamento de cheias e estiagens.</p>
+            </div>
+            <a href="https://www.snirh.gov.br/hidrotelemetria/Default.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between w-full px-3 py-2 rounded-xl bg-white hover:bg-emerald-600 text-emerald-800 hover:text-white border border-emerald-200 text-xs font-bold transition shadow-xs">
+              <span>Acessar Hidrotelemetria</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            </a>
+          </div>
+
+          <!-- SAR - Acompanhamento de Reservatórios -->
+          <div class="p-5 rounded-2xl bg-slate-50 hover:bg-cyan-50/50 border border-slate-200 hover:border-cyan-300 transition flex flex-col justify-between space-y-3">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-indigo-100 text-indigo-800">Reservatórios / Usinas</span>
+                <span class="text-[11px] text-slate-400 font-mono">Público Geral</span>
+              </div>
+              <h3 class="font-extrabold text-slate-900 text-base">Acompanhamento de Reservatórios (SAR)</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">Consulta espacializada de volumes úteis, cotas operacionais, afluências e defluências dos principais reservatórios brasileiros (SIN, Nordeste e outros).</p>
+            </div>
+            <a href="https://www.ana.gov.br/sar/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between w-full px-3 py-2 rounded-xl bg-white hover:bg-indigo-600 text-indigo-800 hover:text-white border border-indigo-200 text-xs font-bold transition shadow-xs">
+              <span>Acessar Sistema SAR</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            </a>
+          </div>
+
+          <!-- Portal da Qualidade das Águas -->
+          <div class="p-5 rounded-2xl bg-slate-50 hover:bg-cyan-50/50 border border-slate-200 hover:border-cyan-300 transition flex flex-col justify-between space-y-3">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-teal-100 text-teal-800">Qualidade / IQA</span>
+                <span class="text-[11px] text-slate-400 font-mono">Público Geral</span>
+              </div>
+              <h3 class="font-extrabold text-slate-900 text-base">Portal da Qualidade das Águas (PNQA)</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">Divulgação de indicadores físico-químicos e biológicos (IQA, OD, DBO, Fósforo), Rede Nacional de Monitoramento da Qualidade de Água e enquadramento.</p>
+            </div>
+            <a href="https://www.gov.br/ana/pt-br/assuntos/monitoramento-e-eventos-criticos/qualidade-da-agua" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between w-full px-3 py-2 rounded-xl bg-white hover:bg-teal-600 text-teal-800 hover:text-white border border-teal-200 text-xs font-bold transition shadow-xs">
+              <span>Acessar Portal Qualidade</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            </a>
+          </div>
+
+          <!-- Sistema HidroSat -->
+          <div class="p-5 rounded-2xl bg-slate-50 hover:bg-cyan-50/50 border border-slate-200 hover:border-cyan-300 transition flex flex-col justify-between space-y-3">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-sky-100 text-sky-800">Sensoriamento Remoto</span>
+                <span class="text-[11px] text-slate-400 font-mono">Público Geral</span>
+              </div>
+              <h3 class="font-extrabold text-slate-900 text-base">Sistema HidroSat</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">Hidrologia espacial com visualização de estimativas por satélite de nível dos rios (altimetria espacial), concentração de sedimentos e clorofila em estações virtuais.</p>
+            </div>
+            <a href="https://hidrosat.ana.gov.br/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between w-full px-3 py-2 rounded-xl bg-white hover:bg-sky-600 text-sky-800 hover:text-white border border-sky-200 text-xs font-bold transition shadow-xs">
+              <span>Acessar HidroSat</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            </a>
+          </div>
+
+          <!-- Identidade Pluviométrica -->
+          <div class="p-5 rounded-2xl bg-slate-50 hover:bg-cyan-50/50 border border-slate-200 hover:border-cyan-300 transition flex flex-col justify-between space-y-3">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-violet-100 text-violet-800">Séries / Rasterização</span>
+                <span class="text-[11px] text-slate-400 font-mono">Público Geral</span>
+              </div>
+              <h3 class="font-extrabold text-slate-900 text-base">Identidade Pluviométrica (FRST)</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">Ferramenta de Rasterização de Séries Temporais para análise visual do regime histórico de chuvas, anomalias sazonais e falhas de observação.</p>
+            </div>
+            <a href="https://www.snirh.gov.br/frst/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between w-full px-3 py-2 rounded-xl bg-white hover:bg-violet-600 text-violet-800 hover:text-white border border-violet-200 text-xs font-bold transition shadow-xs">
+              <span>Acessar Sistema FRST</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            </a>
+          </div>
+
+          <!-- Visualizador de Fichas de Campo -->
+          <div class="p-5 rounded-2xl bg-slate-50 hover:bg-cyan-50/50 border border-slate-200 hover:border-cyan-300 transition flex flex-col justify-between space-y-3">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800">Hidrometria de Campo</span>
+                <span class="text-[11px] text-slate-400 font-mono">Técnico / Público</span>
+              </div>
+              <h3 class="font-extrabold text-slate-900 text-base">Visualizador de Fichas de Campo</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">Repositório digital dos documentos originais de campanha hidrométrica: fichas de medição de descarga líquida, nivelamento de réguas, laudos e croquis.</p>
+            </div>
+            <a href="https://www.snirh.gov.br/fichadecampo/restrito/principal.jsf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between w-full px-3 py-2 rounded-xl bg-white hover:bg-amber-600 text-amber-800 hover:text-white border border-amber-200 text-xs font-bold transition shadow-xs">
+              <span>Acessar Fichas de Campo</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- EIXO 2: PLANEJAMENTO, METADADOS E REGULAÇÃO -->
+      <div class="space-y-4 pt-2">
+        <div class="flex items-center gap-2 text-sm font-extrabold uppercase tracking-wider text-blue-900 border-l-4 border-blue-600 pl-3">
+          <span>2. Planejamento, Infraestrutura Geoespacial, Regulação e Segurança</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Atlas Águas -->
+          <div class="p-4 rounded-2xl bg-blue-50/50 hover:bg-blue-50 border border-blue-200 transition flex flex-col justify-between space-y-3">
+            <div class="space-y-1">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-blue-700">Abastecimento Urbano</span>
+              <h3 class="font-extrabold text-slate-900 text-sm">Atlas Águas Brasil</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">Diagnóstico e planejamento da segurança hídrica e oferta de água para todas as sedes urbanas brasileiras.</p>
+            </div>
+            <a href="https://portal1.snirh.gov.br/ana/apps/storymaps/stories/1d27ae7adb7f4baeb224d5893cc21730" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between w-full px-3 py-1.5 rounded-lg bg-white hover:bg-blue-700 text-blue-800 hover:text-white border border-blue-300 text-xs font-bold transition">
+              <span>Abrir Atlas Brasil</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            </a>
+          </div>
+
+          <!-- Portal de Metadados -->
+          <div class="p-4 rounded-2xl bg-blue-50/50 hover:bg-blue-50 border border-blue-200 transition flex flex-col justify-between space-y-3">
+            <div class="space-y-1">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-blue-700">Catálogo Geoespacial</span>
+              <h3 class="font-extrabold text-slate-900 text-sm">Portal de Metadados ANA</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">Catálogo GeoNetwork com shapes oficiais, Ottobacias, redes hidrográficas, massas d'água e metadados.</p>
+            </div>
+            <a href="https://metadados.snirh.gov.br/geonetwork/srv/por/catalog.search#/home" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between w-full px-3 py-1.5 rounded-lg bg-white hover:bg-blue-700 text-blue-800 hover:text-white border border-blue-300 text-xs font-bold transition">
+              <span>Acessar Metadados</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            </a>
+          </div>
+
+          <!-- Dados Abertos e Indicadores -->
+          <div class="p-4 rounded-2xl bg-blue-50/50 hover:bg-blue-50 border border-blue-200 transition flex flex-col justify-between space-y-3">
+            <div class="space-y-1">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-blue-700">Conjuntura &amp; BI</span>
+              <h3 class="font-extrabold text-slate-900 text-sm">Dados Abertos &amp; Painéis</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">Portal de Dados Abertos da ANA e Painéis de Indicadores do Relatório de Conjuntura dos Recursos Hídricos.</p>
+            </div>
+            <a href="https://dadosabertos.ana.gov.br/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between w-full px-3 py-1.5 rounded-lg bg-white hover:bg-blue-700 text-blue-800 hover:text-white border border-blue-300 text-xs font-bold transition">
+              <span>Abrir Dados Abertos</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            </a>
+          </div>
+
+          <!-- SNISB - Segurança de Barragens -->
+          <div class="p-4 rounded-2xl bg-blue-50/50 hover:bg-blue-50 border border-blue-200 transition flex flex-col justify-between space-y-3">
+            <div class="space-y-1">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-blue-700">Lei nº 12.334/2010</span>
+              <h3 class="font-extrabold text-slate-900 text-sm">Segurança de Barragens (SNISB)</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">Cadastro nacional, classificação por categoria de risco e dano potencial associado de barragens no Brasil.</p>
+            </div>
+            <a href="https://www.snisb.gov.br/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between w-full px-3 py-1.5 rounded-lg bg-white hover:bg-blue-700 text-blue-800 hover:text-white border border-blue-300 text-xs font-bold transition">
+              <span>Acessar SNISB</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 09: SEMA-MT - BASE DE REFERÊNCIA -->
+    <article id="slide-09" class="slide-card bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200 space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
         <div class="flex items-center gap-3">
-          <span class="px-3 py-1 bg-emerald-100 text-emerald-800 border border-emerald-300 rounded-full text-xs font-bold font-mono">SLIDE 08/16</span>
+          <span class="px-3 py-1 bg-emerald-100 text-emerald-800 border border-emerald-300 rounded-full text-xs font-bold font-mono">SLIDE 09/17</span>
           <span class="px-2.5 py-0.5 bg-slate-100 text-slate-700 rounded text-xs font-semibold">SEMA-MT &bull; Geoportal</span>
         </div>
         <div class="flex items-center gap-2">
@@ -727,10 +971,10 @@
     </article>
 
     <!-- SLIDE 09: SEMA-MT - HIDROGRAFIA 1:25.000 -->
-    <article id="slide-09" class="slide-card bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200 space-y-6">
+    <article id="slide-10" class="slide-card bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200 space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
         <div class="flex items-center gap-3">
-          <span class="px-3 py-1 bg-emerald-100 text-emerald-800 border border-emerald-300 rounded-full text-xs font-bold font-mono">SLIDE 09/16</span>
+          <span class="px-3 py-1 bg-emerald-100 text-emerald-800 border border-emerald-300 rounded-full text-xs font-bold font-mono">SLIDE 10/17</span>
           <span class="px-2.5 py-0.5 bg-slate-100 text-slate-700 rounded text-xs font-semibold">SEMA-MT &bull; Geoportal</span>
         </div>
         <div class="flex items-center gap-2">
@@ -804,10 +1048,10 @@
     </article>
 
     <!-- SLIDE 10: SEMA-MT - OUTORGAS SIGA -->
-    <article id="slide-10" class="slide-card bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200 space-y-6">
+    <article id="slide-11" class="slide-card bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200 space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
         <div class="flex items-center gap-3">
-          <span class="px-3 py-1 bg-emerald-100 text-emerald-800 border border-emerald-300 rounded-full text-xs font-bold font-mono">SLIDE 10/16</span>
+          <span class="px-3 py-1 bg-emerald-100 text-emerald-800 border border-emerald-300 rounded-full text-xs font-bold font-mono">SLIDE 11/17</span>
           <span class="px-2.5 py-0.5 bg-slate-100 text-slate-700 rounded text-xs font-semibold">SEMA-MT &bull; Geoportal</span>
         </div>
         <div class="flex items-center gap-2">
@@ -881,10 +1125,10 @@
     </article>
 
     <!-- SLIDE 11: INMET - SATÉLITE E REDE METEOROLÓGICA -->
-    <article id="slide-11" class="slide-card bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200 space-y-6">
+    <article id="slide-12" class="slide-card bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200 space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
         <div class="flex items-center gap-3">
-          <span class="px-3 py-1 bg-amber-100 text-amber-800 border border-amber-300 rounded-full text-xs font-bold font-mono">SLIDE 11/16</span>
+          <span class="px-3 py-1 bg-amber-100 text-amber-800 border border-amber-300 rounded-full text-xs font-bold font-mono">SLIDE 12/17</span>
           <span class="px-2.5 py-0.5 bg-slate-100 text-slate-700 rounded text-xs font-semibold">INMET &bull; MAPA</span>
         </div>
         <div class="flex items-center gap-2">
@@ -958,10 +1202,10 @@
     </article>
 
     <!-- SLIDE 12: INMET - GRÁFICO NOVA MARINGÁ -->
-    <article id="slide-12" class="slide-card bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200 space-y-6">
+    <article id="slide-13" class="slide-card bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200 space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
         <div class="flex items-center gap-3">
-          <span class="px-3 py-1 bg-amber-100 text-amber-800 border border-amber-300 rounded-full text-xs font-bold font-mono">SLIDE 12/16</span>
+          <span class="px-3 py-1 bg-amber-100 text-amber-800 border border-amber-300 rounded-full text-xs font-bold font-mono">SLIDE 13/17</span>
           <span class="px-2.5 py-0.5 bg-slate-100 text-slate-700 rounded text-xs font-semibold">INMET &bull; MAPA</span>
         </div>
         <div class="flex items-center gap-2">
@@ -1035,10 +1279,10 @@
     </article>
 
     <!-- SLIDE 13: CEMADEN - MAPA INTERATIVO -->
-    <article id="slide-13" class="slide-card bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200 space-y-6">
+    <article id="slide-14" class="slide-card bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200 space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
         <div class="flex items-center gap-3">
-          <span class="px-3 py-1 bg-purple-100 text-purple-800 border border-purple-300 rounded-full text-xs font-bold font-mono">SLIDE 13/16</span>
+          <span class="px-3 py-1 bg-purple-100 text-purple-800 border border-purple-300 rounded-full text-xs font-bold font-mono">SLIDE 14/17</span>
           <span class="px-2.5 py-0.5 bg-slate-100 text-slate-700 rounded text-xs font-semibold">CEMADEN &bull; MCTI</span>
         </div>
         <div class="flex items-center gap-2">
@@ -1112,10 +1356,10 @@
     </article>
 
     <!-- SLIDE 14: CEMADEN - DOWNLOAD DE DADOS -->
-    <article id="slide-14" class="slide-card bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200 space-y-6">
+    <article id="slide-15" class="slide-card bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200 space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
         <div class="flex items-center gap-3">
-          <span class="px-3 py-1 bg-purple-100 text-purple-800 border border-purple-300 rounded-full text-xs font-bold font-mono">SLIDE 14/16</span>
+          <span class="px-3 py-1 bg-purple-100 text-purple-800 border border-purple-300 rounded-full text-xs font-bold font-mono">SLIDE 15/17</span>
           <span class="px-2.5 py-0.5 bg-slate-100 text-slate-700 rounded text-xs font-semibold">CEMADEN &bull; MCTI</span>
         </div>
         <div class="flex items-center gap-2">
@@ -1189,10 +1433,10 @@
     </article>
 
     <!-- SLIDE 15: MATRIZ COMPARATIVA -->
-    <section id="slide-15" class="slide-card bg-white rounded-3xl p-8 sm:p-10 shadow-sm border border-slate-200 space-y-6">
+    <section id="slide-16" class="slide-card bg-white rounded-3xl p-8 sm:p-10 shadow-sm border border-slate-200 space-y-6">
       <div class="flex items-center justify-between border-b border-slate-100 pb-4">
         <div class="flex items-center gap-3">
-          <span class="px-3 py-1 bg-blue-100 text-blue-800 border border-blue-300 rounded-full text-xs font-bold font-mono">SLIDE 15/16</span>
+          <span class="px-3 py-1 bg-blue-100 text-blue-800 border border-blue-300 rounded-full text-xs font-bold font-mono">SLIDE 16/17</span>
           <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Síntese Técnico-Operacional</span>
         </div>
         <span class="text-xs font-medium text-slate-400">Interoperabilidade e Protocolo Integrado</span>
@@ -1257,7 +1501,7 @@
     <section id="referencias" class="slide-card bg-white rounded-3xl p-8 sm:p-10 shadow-sm border border-slate-200 space-y-8">
       <div class="flex items-center justify-between border-b border-slate-100 pb-4">
         <div class="flex items-center gap-3">
-          <span class="px-3 py-1 bg-slate-900 text-white rounded-full text-xs font-bold font-mono">SLIDE 16/16</span>
+          <span class="px-3 py-1 bg-slate-900 text-white rounded-full text-xs font-bold font-mono">SLIDE 17/17</span>
           <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Normalização Científica &bull; ABNT NBR 6023</span>
         </div>
         <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">Integridade Acadêmica</span>
@@ -1272,6 +1516,9 @@
 
       <!-- LISTA ABNT COM TÍTULO EM NEGRITO -->
       <div class="space-y-4 text-xs md:text-sm text-slate-700 bg-slate-50 p-6 rounded-2xl border border-slate-200 leading-relaxed font-sans">
+        <p class="pl-4 -indent-4">
+          AGÊNCIA NACIONAL DE ÁGUAS E SANEAMENTO BÁSICO (ANA). <strong>Sistema Nacional de Informações sobre Recursos Hídricos (SNIRH): Catálogo Oficial de Sistemas</strong>. Brasília, DF: ANA, 2026. Disponível em: &lt;https://www.snirh.gov.br/portal/snirh/snirh-1/sistemas&gt;. Acesso em: 02 dez. 2026.
+        </p>
         <p class="pl-4 -indent-4">
           AGÊNCIA NACIONAL DE ÁGUAS E SANEAMENTO BÁSICO (ANA). <strong>HidroWeb v3.3: Sistemas de Informações Hidrológicas</strong>. Brasília, DF: ANA, 2026. Disponível em: &lt;https://www.snirh.gov.br/hidroweb&gt;. Acesso em: 29 nov. 2026.
         </p>
