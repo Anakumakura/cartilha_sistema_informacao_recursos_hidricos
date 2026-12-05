@@ -86,6 +86,18 @@
       50% { transform: translateY(-10px) rotate(1.5deg); }
     }
 
+    @keyframes clapBounce {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      25% { transform: scale(1.25) rotate(-10deg); }
+      50% { transform: scale(1) rotate(0deg); }
+      75% { transform: scale(1.25) rotate(10deg); }
+    }
+
+    .clap-anim {
+      display: inline-block;
+      animation: clapBounce 0.7s ease-in-out infinite;
+    }
+
     .mascot-float {
       animation: floatSlow 4s ease-in-out infinite;
     }
@@ -140,6 +152,9 @@
   </style>
 </head>
 <body class="antialiased selection:bg-sky-400 selection:text-white">
+
+  <!-- CANVAS DE FOGOS E CONFETE (CELEBRAÇÃO) -->
+  <canvas id="fx-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-[9998] no-print"></canvas>
 
   <!-- MODAL LIGHTBOX PARA ZOOM HD -->
   <div id="lightbox" class="lightbox-modal no-print" role="dialog" aria-modal="true" aria-label="Visualização ampliada da tela" onclick="closeLightbox(event)">
@@ -667,9 +682,21 @@
         </label>
       </div>
 
-      <div id="mission-complete" class="hidden p-4 rounded-2xl bg-emerald-100 border border-emerald-300 text-emerald-950 font-bold text-sm flex items-center gap-3">
-        <span class="text-2xl">🎉</span>
-        <span>Missão cumprida! Você acabou de fazer uma investigação real com dados oficiais de Mato Grosso e do Brasil!</span>
+      <!-- MEDALHA DIGITAL DA MISSÃO (DESBLOQUEADA AO MARCAR 4/4) -->
+      <div id="mission-complete" class="hidden bg-gradient-to-r from-emerald-100 via-cyan-50 to-amber-100 border-2 border-emerald-400 rounded-3xl p-6 shadow-md panel-anim">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-400 to-yellow-500 flex items-center justify-center text-4xl shadow-md flex-shrink-0">🥇</div>
+            <div>
+              <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">Medalha da Missão Desbloqueada! <span class="clap-anim">👏</span><span class="clap-anim">👏</span></div>
+              <h3 class="font-display text-2xl font-bold text-slate-900">Investigador das Águas de Mato Grosso</h3>
+              <p class="text-xs sm:text-sm text-slate-700">Incrível! Você concluiu todas as 4 etapas práticas usando os portais reais de Mato Grosso e do Brasil!</p>
+            </div>
+          </div>
+          <button onclick="celebrateNow()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition cursor-pointer flex-shrink-0">
+            🎆 Comemorar de Novo!
+          </button>
+        </div>
       </div>
     </section>
 
@@ -863,7 +890,7 @@
       </details>
     </section>
 
-    <!-- QUIZ GAMIFICADO DO MASCOTE HIDRO (4 PERGUNTAS + MEDALHA DIGITAL) -->
+    <!-- QUIZ GAMIFICADO DO MASCOTE HIDRO (8 PERGUNTAS + FOGOS, CONFETE E PALMINHAS) -->
     <section id="quiz" class="bg-gradient-to-br from-emerald-50 via-cyan-50 to-sky-50 rounded-3xl p-6 sm:p-8 shadow-sm border border-cyan-200 space-y-6 no-print">
       <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
         <div class="flex flex-col sm:flex-row items-center gap-4">
@@ -871,12 +898,12 @@
           <div class="text-center sm:text-left">
             <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">🎮 Desafio Gamificado</span>
             <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Teste o que você aprendeu com o Hidro!</h2>
-            <p class="text-xs sm:text-sm text-slate-600">Acerte as 4 perguntas para desbloquear a sua medalha de Guardião das Águas.</p>
+            <p class="text-xs sm:text-sm text-slate-600">Responda as 8 perguntas para desbloquear sua medalha com fogos de confete e palmas!</p>
           </div>
         </div>
         <div class="bg-white border border-cyan-200 rounded-2xl px-5 py-3 text-center shadow-xs flex-shrink-0">
           <div class="text-[11px] font-bold uppercase text-cyan-700">Sua Pontuação</div>
-          <div id="quiz-score" class="font-display text-2xl font-bold text-slate-900">0 / 4</div>
+          <div id="quiz-score" class="font-display text-2xl font-bold text-slate-900">0 / 8</div>
         </div>
       </div>
 
@@ -924,21 +951,72 @@
           </div>
           <div id="feedback-q4" class="text-xs font-bold hidden"></div>
         </div>
+
+        <!-- Pergunta 5 (Pluviômetro / 1 mm de chuva) -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-3" data-quiz="q5">
+          <div class="font-extrabold text-sm text-slate-900">5. Quando o jornal diz que choveu 1 milímetro (1 mm), o que isso significa na prática?</div>
+          <div class="space-y-2 text-xs">
+            <button onclick="checkAnswer(this, true, 'q5')" class="quiz-opt w-full text-left px-3 py-2 rounded-xl border border-slate-200 hover:bg-sky-50 font-semibold transition cursor-pointer">A) 1 litro de água acumulado em cada metro quadrado (m²)</button>
+            <button onclick="checkAnswer(this, false, 'q5')" class="quiz-opt w-full text-left px-3 py-2 rounded-xl border border-slate-200 hover:bg-sky-50 font-semibold transition cursor-pointer">B) 1 minuto de chuva fina na cidade</button>
+            <button onclick="checkAnswer(this, false, 'q5')" class="quiz-opt w-full text-left px-3 py-2 rounded-xl border border-slate-200 hover:bg-sky-50 font-semibold transition cursor-pointer">C) 100 litros de água por quilômetro</button>
+          </div>
+          <div id="feedback-q5" class="text-xs font-bold hidden"></div>
+        </div>
+
+        <!-- Pergunta 6 (Outorga) -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-3" data-quiz="q6">
+          <div class="font-extrabold text-sm text-slate-900">6. O que é a "Outorga de Água" que aparece nos pontos do Geoportal SEMA-MT?</div>
+          <div class="space-y-2 text-xs">
+            <button onclick="checkAnswer(this, false, 'q6')" class="quiz-opt w-full text-left px-3 py-2 rounded-xl border border-slate-200 hover:bg-sky-50 font-semibold transition cursor-pointer">A) Uma multa por desperdício de água em casa</button>
+            <button onclick="checkAnswer(this, true, 'q6')" class="quiz-opt w-full text-left px-3 py-2 rounded-xl border border-slate-200 hover:bg-sky-50 font-semibold transition cursor-pointer">B) A autorização oficial do governo para captar água de rios ou poços</button>
+            <button onclick="checkAnswer(this, false, 'q6')" class="quiz-opt w-full text-left px-3 py-2 rounded-xl border border-slate-200 hover:bg-sky-50 font-semibold transition cursor-pointer">C) O nome de uma barragem de Mato Grosso</button>
+          </div>
+          <div id="feedback-q6" class="text-xs font-bold hidden"></div>
+        </div>
+
+        <!-- Pergunta 7 (APP / Mata Ciliar) -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-3" data-quiz="q7">
+          <div class="font-extrabold text-sm text-slate-900">7. Por que a Mata Ciliar (APP) nas margens dos rios e nascentes é tão importante?</div>
+          <div class="space-y-2 text-xs">
+            <button onclick="checkAnswer(this, false, 'q7')" class="quiz-opt w-full text-left px-3 py-2 rounded-xl border border-slate-200 hover:bg-sky-50 font-semibold transition cursor-pointer">A) Apenas para fazer sombra para os barcos</button>
+            <button onclick="checkAnswer(this, false, 'q7')" class="quiz-opt w-full text-left px-3 py-2 rounded-xl border border-slate-200 hover:bg-sky-50 font-semibold transition cursor-pointer">B) Para aumentar a velocidade das enchentes</button>
+            <button onclick="checkAnswer(this, true, 'q7')" class="quiz-opt w-full text-left px-3 py-2 rounded-xl border border-slate-200 hover:bg-sky-50 font-semibold transition cursor-pointer">C) Protege o rio contra erosão, assoreamento e poluição</button>
+          </div>
+          <div id="feedback-q7" class="text-xs font-bold hidden"></div>
+        </div>
+
+        <!-- Pergunta 8 (Mato Grosso Caixa d'Água / ODS 6) -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-3" data-quiz="q8">
+          <div class="font-extrabold text-sm text-slate-900">8. Por que Mato Grosso é chamado de "caixa d'água" do Brasil?</div>
+          <div class="space-y-2 text-xs">
+            <button onclick="checkAnswer(this, true, 'q8')" class="quiz-opt w-full text-left px-3 py-2 rounded-xl border border-slate-200 hover:bg-sky-50 font-semibold transition cursor-pointer">A) Porque aqui nascem rios de 3 grandes bacias (Amazônica, Paraguai e Araguaia-Tocantins)</button>
+            <button onclick="checkAnswer(this, false, 'q8')" class="quiz-opt w-full text-left px-3 py-2 rounded-xl border border-slate-200 hover:bg-sky-50 font-semibold transition cursor-pointer">B) Porque é o estado que tem mais praias no Brasil</button>
+            <button onclick="checkAnswer(this, false, 'q8')" class="quiz-opt w-full text-left px-3 py-2 rounded-xl border border-slate-200 hover:bg-sky-50 font-semibold transition cursor-pointer">C) Porque nunca faz calor ou seca no estado</button>
+          </div>
+          <div id="feedback-q8" class="text-xs font-bold hidden"></div>
+        </div>
       </div>
 
-      <!-- MEDALHA DIGITAL DESBLOQUEADA AO ACERTAR TODAS -->
-      <div id="quiz-medal" class="hidden bg-gradient-to-r from-amber-100 via-yellow-50 to-emerald-100 border-2 border-amber-300 rounded-3xl p-6 text-center space-y-3 shadow-md panel-anim">
+      <!-- MEDALHA DIGITAL DESBLOQUEADA AO CONCLUIR TODAS AS 8 PERGUNTAS -->
+      <div id="quiz-medal" class="hidden bg-gradient-to-r from-amber-100 via-yellow-50 to-emerald-100 border-2 border-amber-400 rounded-3xl p-6 text-center space-y-4 shadow-lg panel-anim">
         <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
           <div class="text-5xl">🏅</div>
           <div class="text-center sm:text-left">
-            <div class="text-xs font-extrabold uppercase tracking-wider text-amber-800">Conquista Desbloqueada!</div>
-            <h3 class="font-display text-2xl font-bold text-slate-900">Guardião das Águas de Mato Grosso</h3>
-            <p class="text-xs sm:text-sm text-slate-700">Parabéns! Você acertou todas as 4 perguntas e já sabe usar os sistemas oficiais de recursos hídricos!</p>
+            <div class="text-xs font-extrabold uppercase tracking-wider text-amber-800">
+              Conquista Desbloqueada! <span class="clap-anim">👏</span> <span class="clap-anim">👏</span> <span class="clap-anim">👏</span>
+            </div>
+            <h3 id="quiz-medal-title" class="font-display text-2xl font-bold text-slate-900">Guardião das Águas de Mato Grosso</h3>
+            <p id="quiz-medal-desc" class="text-xs sm:text-sm text-slate-700">Parabéns! Você mandou super bem e já domina os sistemas oficiais de recursos hídricos!</p>
           </div>
         </div>
-        <button onclick="resetQuiz()" class="px-5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition cursor-pointer">
-          🔄 Jogar Novamente
-        </button>
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button onclick="celebrateNow()" class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold transition cursor-pointer">
+            🎆 Soltar Fogos e Palmas!
+          </button>
+          <button onclick="resetQuiz()" class="px-5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition cursor-pointer">
+            🔄 Jogar Novamente
+          </button>
+        </div>
       </div>
     </section>
 
@@ -1063,7 +1141,148 @@
       activeBtn.setAttribute('aria-selected', 'true');
     }
 
-    // 3. Missão Prática do Hidro (Progresso)
+    // 3. Efeitos de Celebração: Fogos de Confete (Canvas) + Som de Palminhas (Web Audio API)
+    let fxParticles = [];
+    let fxRunning = false;
+
+    function launchFireworksConfetti() {
+      const canvas = document.getElementById('fx-canvas');
+      if (!canvas) return;
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const ctx = canvas.getContext('2d');
+      const colors = ['#0ea5e9', '#10b981', '#f59e0b', '#ec4899', '#8b5cf6', '#ef4444', '#facc15', '#22d3ee'];
+
+      function createBurst(cx, cy, count) {
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+          const speed = 3 + Math.random() * 7;
+          fxParticles.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 1.5,
+            size: 5 + Math.random() * 6,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            alpha: 1,
+            decay: 0.009 + Math.random() * 0.008,
+            gravity: 0.12,
+            rotation: Math.random() * Math.PI * 2,
+            rotSpeed: (Math.random() - 0.5) * 0.25,
+            shape: Math.random() > 0.45 ? 'rect' : 'circle'
+          });
+        }
+      }
+
+      // 5 explosões estilo fogos de artifício + chuva de confete
+      const w = canvas.width;
+      const h = canvas.height;
+      createBurst(w * 0.25, h * 0.30, 55);
+      setTimeout(() => createBurst(w * 0.75, h * 0.28, 55), 220);
+      setTimeout(() => createBurst(w * 0.50, h * 0.22, 70), 450);
+      setTimeout(() => createBurst(w * 0.35, h * 0.40, 50), 750);
+      setTimeout(() => createBurst(w * 0.65, h * 0.38, 50), 980);
+
+      if (!fxRunning) {
+        fxRunning = true;
+        function animateFx() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          for (let i = fxParticles.length - 1; i >= 0; i--) {
+            const p = fxParticles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += p.gravity;
+            p.vx *= 0.985;
+            p.rotation += p.rotSpeed;
+            p.alpha -= p.decay;
+            if (p.alpha <= 0) {
+              fxParticles.splice(i, 1);
+              continue;
+            }
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.alpha);
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rotation);
+            ctx.fillStyle = p.color;
+            if (p.shape === 'rect') {
+              ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.6);
+            } else {
+              ctx.beginPath();
+              ctx.arc(0, 0, p.size / 2.2, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.restore();
+          }
+          if (fxParticles.length > 0) {
+            requestAnimationFrame(animateFx);
+          } else {
+            fxRunning = false;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+          }
+        }
+        requestAnimationFrame(animateFx);
+      }
+    }
+
+    function playApplauseSound() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+
+        // Fanfarra alegre de conquista (Dó - Mi - Sol - Dó agudo)
+        const notes = [523.25, 659.25, 783.99, 1046.50];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.11);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.11);
+          gain.gain.exponentialRampToValueAtTime(0.14, now + idx * 0.11 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.11 + 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.11);
+          osc.stop(now + idx * 0.11 + 0.38);
+        });
+
+        // Palminhas sintetizadas (aplausos rítmicos de plateia)
+        const bufferSize = ctx.sampleRate * 0.08;
+        const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.018));
+        }
+
+        for (let c = 0; c < 18; c++) {
+          const startTime = now + 0.15 + c * 0.11 + (Math.random() * 0.04);
+          const noise = ctx.createBufferSource();
+          noise.buffer = noiseBuffer;
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.value = 950 + Math.random() * 700;
+          filter.Q.value = 1.4;
+          const clapGain = ctx.createGain();
+          clapGain.gain.setValueAtTime(0.16 + Math.random() * 0.08, startTime);
+          clapGain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.075);
+          noise.connect(filter);
+          filter.connect(clapGain);
+          clapGain.connect(ctx.destination);
+          noise.start(startTime);
+        }
+      } catch (e) {
+        // Silencioso caso o navegador bloqueie áudio
+      }
+    }
+
+    function celebrateNow() {
+      launchFireworksConfetti();
+      playApplauseSound();
+    }
+
+    // 4. Missão Prática do Hidro (Progresso + Medalha + Fogos)
+    let missionCelebrated = false;
     function updateMission() {
       const checks = document.querySelectorAll('.mission-check');
       const done = Array.from(checks).filter(c => c.checked).length;
@@ -1073,13 +1292,21 @@
       const banner = document.getElementById('mission-complete');
       if (done === total) {
         banner.classList.remove('hidden');
+        if (!missionCelebrated) {
+          missionCelebrated = true;
+          celebrateNow();
+        }
       } else {
         banner.classList.add('hidden');
+        missionCelebrated = false;
       }
     }
 
-    // 4. Quiz Gamificado do Hidro (4 Perguntas + Medalha)
-    const correctMap = { q1: false, q2: false, q3: false, q4: false };
+    // 5. Quiz Gamificado do Hidro (8 Perguntas + Medalha + Fogos e Palminhas)
+    const quizKeys = ['q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'q8'];
+    const answeredMap = { q1: false, q2: false, q3: false, q4: false, q5: false, q6: false, q7: false, q8: false };
+    const correctMap = { q1: false, q2: false, q3: false, q4: false, q5: false, q6: false, q7: false, q8: false };
+    let quizCelebrated = false;
 
     function checkAnswer(btn, isCorrect, qId) {
       const fb = document.getElementById('feedback-' + qId);
@@ -1088,6 +1315,7 @@
         b.classList.remove('bg-emerald-100', 'border-emerald-500', 'text-emerald-900', 'bg-rose-100', 'border-rose-400', 'text-rose-900');
       });
       fb.classList.remove('hidden', 'text-emerald-700', 'text-rose-600');
+      answeredMap[qId] = true;
       if (isCorrect) {
         btn.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-900');
         fb.classList.add('text-emerald-700');
@@ -1099,18 +1327,36 @@
         fb.textContent = '💧 Quase lá! Tente outra opção.';
         correctMap[qId] = false;
       }
+
       const totalCorrect = Object.values(correctMap).filter(Boolean).length;
-      document.getElementById('quiz-score').textContent = totalCorrect + ' / 4';
+      const totalAnswered = Object.values(answeredMap).filter(Boolean).length;
+      document.getElementById('quiz-score').textContent = totalCorrect + ' / 8';
+
       const medal = document.getElementById('quiz-medal');
-      if (totalCorrect === 4) {
+      if (totalAnswered === 8) {
+        const mTitle = document.getElementById('quiz-medal-title');
+        const mDesc = document.getElementById('quiz-medal-desc');
+        if (totalCorrect === 8) {
+          mTitle.textContent = 'Guardião Ouro das Águas de Mato Grosso!';
+          mDesc.textContent = 'Espetacular! Você gabaritou (8/8) e já domina todos os sistemas oficiais de recursos hídricos!';
+        } else if (totalCorrect >= 6) {
+          mTitle.textContent = 'Guardião Prata das Águas de Mato Grosso!';
+          mDesc.textContent = 'Mandou muito bem (' + totalCorrect + '/8)! Se quiser, corrija as outras questões para gabaritar!';
+        } else {
+          mTitle.textContent = 'Explorador das Águas em Ação!';
+          mDesc.textContent = 'Você completou o desafio (' + totalCorrect + '/8)! Tente ajustar as respostas para alcançar 8/8!';
+        }
         medal.classList.remove('hidden');
-      } else {
-        medal.classList.add('hidden');
+        if (!quizCelebrated || totalCorrect === 8) {
+          quizCelebrated = true;
+          celebrateNow();
+        }
       }
     }
 
     function resetQuiz() {
-      ['q1', 'q2', 'q3', 'q4'].forEach(qId => {
+      quizKeys.forEach(qId => {
+        answeredMap[qId] = false;
         correctMap[qId] = false;
         const fb = document.getElementById('feedback-' + qId);
         fb.classList.add('hidden');
@@ -1119,7 +1365,8 @@
           b.classList.remove('bg-emerald-100', 'border-emerald-500', 'text-emerald-900', 'bg-rose-100', 'border-rose-400', 'text-rose-900');
         });
       });
-      document.getElementById('quiz-score').textContent = '0 / 4';
+      quizCelebrated = false;
+      document.getElementById('quiz-score').textContent = '0 / 8';
       document.getElementById('quiz-medal').classList.add('hidden');
     }
 
