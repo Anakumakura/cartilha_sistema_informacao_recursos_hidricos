@@ -10,6 +10,7 @@
 
     html {
       font-size: 16px;
+      overflow-x: hidden;
     }
 
     body {
@@ -17,6 +18,9 @@
       color: #0f172a;
       background-color: #f0f9ff;
       line-height: 1.65;
+      overflow-x: hidden;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
@@ -159,16 +163,16 @@
   <!-- MODAL LIGHTBOX PARA ZOOM HD -->
   <div id="lightbox" class="lightbox-modal no-print" role="dialog" aria-modal="true" aria-label="Visualização ampliada da tela" onclick="closeLightbox(event)">
     <div class="relative max-w-6xl max-h-[95vh] w-full flex flex-col items-center" onclick="event.stopPropagation()">
-      <div class="w-full flex items-center justify-between pb-3 text-white border-b border-slate-700/60 mb-3 gap-2">
-        <div class="flex items-center gap-2 min-w-0">
+      <div class="w-full flex flex-wrap items-center justify-between pb-3 text-white border-b border-slate-700/60 mb-3 gap-2">
+        <div class="flex items-center gap-2 min-w-0 flex-1">
           <span class="px-2.5 py-1 text-xs font-bold rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/40 flex-shrink-0">ZOOM HD</span>
-          <h4 id="lightbox-caption" class="text-sm md:text-base font-bold text-slate-100 truncate">Tela do Sistema</h4>
+          <h4 id="lightbox-caption" class="text-xs sm:text-base font-bold text-slate-100 truncate">Tela do Sistema</h4>
         </div>
         <div class="flex items-center gap-2 flex-shrink-0">
-          <button onclick="toggleZoom()" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-600 transition cursor-pointer">
+          <button onclick="toggleZoom()" class="px-3 py-2 text-xs font-bold rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-600 transition cursor-pointer">
             <span id="zoom-text">🔍 Ampliar 100%</span>
           </button>
-          <button onclick="closeLightbox()" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-rose-600 hover:bg-rose-500 text-white transition cursor-pointer">
+          <button onclick="closeLightbox()" class="px-3.5 py-2 text-xs font-bold rounded-lg bg-rose-600 hover:bg-rose-500 text-white transition cursor-pointer">
             ✕ Fechar
           </button>
         </div>
@@ -192,71 +196,71 @@
       </a>
 
       <nav class="flex items-center gap-1 sm:gap-1.5 flex-shrink-0" aria-label="Navegação principal">
-        <a href="#explorar" class="px-2.5 py-1.5 text-xs font-bold rounded-full bg-sky-100 text-sky-800 hover:bg-sky-200 transition">Explorar</a>
+        <a href="#explorar" class="hidden sm:inline-flex px-2.5 py-1.5 text-xs font-bold rounded-full bg-sky-100 text-sky-800 hover:bg-sky-200 transition">Explorar</a>
         <a href="#missao" class="hidden md:inline-flex px-2.5 py-1.5 text-xs font-bold rounded-full text-slate-600 hover:bg-sky-50 hover:text-sky-700 transition">Missão</a>
         <a href="#glossario" class="hidden lg:inline-flex px-2.5 py-1.5 text-xs font-bold rounded-full text-slate-600 hover:bg-sky-50 hover:text-sky-700 transition">Glossário</a>
         <a href="#quiz" class="hidden sm:inline-flex px-2.5 py-1.5 text-xs font-bold rounded-full bg-emerald-100 text-emerald-800 hover:bg-emerald-200 transition">Quiz</a>
 
         <!-- Barra de Acessibilidade (A-, A+, Alto Contraste) -->
-        <div class="flex items-center gap-1 pl-1.5 ml-1 border-l border-slate-200" role="group" aria-label="Controles de acessibilidade">
-          <button onclick="changeFontSize(-1)" title="Diminuir tamanho da letra" aria-label="Diminuir fonte" class="px-2 py-1 text-[11px] font-extrabold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">A-</button>
-          <button onclick="changeFontSize(1)" title="Aumentar tamanho da letra" aria-label="Aumentar fonte" class="px-2 py-1 text-[11px] font-extrabold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">A+</button>
-          <button onclick="toggleContrast()" id="btn-contrast" title="Alternar Alto Contraste" aria-label="Alternar modo alto contraste" aria-pressed="false" class="px-2 py-1 text-[11px] font-extrabold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">◐</button>
-          <button onclick="window.print()" title="Imprimir ou Salvar em PDF" aria-label="Imprimir ou gerar PDF" class="px-2.5 py-1 text-[11px] font-bold rounded-lg bg-slate-900 hover:bg-slate-800 text-white transition cursor-pointer">🖨️</button>
+        <div class="flex items-center gap-1 sm:pl-1.5 sm:ml-1 sm:border-l border-slate-200" role="group" aria-label="Controles de acessibilidade">
+          <button onclick="changeFontSize(-1)" title="Diminuir tamanho da letra" aria-label="Diminuir fonte" class="min-w-[32px] min-h-[32px] px-2 py-1 text-[11px] font-extrabold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">A-</button>
+          <button onclick="changeFontSize(1)" title="Aumentar tamanho da letra" aria-label="Aumentar fonte" class="min-w-[32px] min-h-[32px] px-2 py-1 text-[11px] font-extrabold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">A+</button>
+          <button onclick="toggleContrast()" id="btn-contrast" title="Alternar Alto Contraste" aria-label="Alternar modo alto contraste" aria-pressed="false" class="min-w-[32px] min-h-[32px] px-2 py-1 text-[11px] font-extrabold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">◐</button>
+          <button onclick="window.print()" title="Imprimir ou Salvar em PDF" aria-label="Imprimir ou gerar PDF" class="min-w-[32px] min-h-[32px] px-2.5 py-1 text-[11px] font-bold rounded-lg bg-slate-900 hover:bg-slate-800 text-white transition cursor-pointer">🖨️</button>
         </div>
       </nav>
     </div>
   </header>
 
-  <main id="topo" class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-10">
+  <main id="topo" class="max-w-6xl mx-auto px-3.5 sm:px-6 py-5 sm:py-10 space-y-7 sm:space-y-10">
 
-    <!-- FAIXA OFICIAL DE LOGOS INSTITUCIONAIS -->
-    <section class="logo-ribbon bg-white rounded-2xl px-6 py-4 shadow-xs border border-sky-100 flex flex-wrap items-center justify-around gap-6" aria-label="Instituições realizadoras">
-      <img src="./img/logo_unemat.png" alt="Logo UNEMAT" class="h-10 sm:h-12 w-auto object-contain" title="Universidade do Estado de Mato Grosso (UNEMAT)">
-      <img src="./img/logo_profagua.png" alt="Logo PROFÁGUA" class="h-10 sm:h-12 w-auto object-contain" title="Mestrado Profissional PROFÁGUA">
-      <img src="./img/logo_capes.png" alt="Logo CAPES" class="h-10 sm:h-12 w-auto object-contain" title="CAPES">
-      <img src="./img/logo_ana.png" alt="Logo ANA" class="h-10 sm:h-12 w-auto object-contain" title="Agência Nacional de Águas e Saneamento Básico (ANA)">
+    <!-- FAIXA OFICIAL DE LOGOS INSTITUCIONAIS (GRID 2x2 NO CELULAR, LINHA NO PC) -->
+    <section class="logo-ribbon bg-white rounded-2xl px-4 sm:px-6 py-4 shadow-xs border border-sky-100 grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-items-center sm:justify-around gap-4 sm:gap-6" aria-label="Instituições realizadoras">
+      <img src="./img/logo_unemat.png" alt="Logo UNEMAT" class="h-9 sm:h-12 w-auto max-w-[130px] sm:max-w-none object-contain" title="Universidade do Estado de Mato Grosso (UNEMAT)">
+      <img src="./img/logo_profagua.png" alt="Logo PROFÁGUA" class="h-9 sm:h-12 w-auto max-w-[130px] sm:max-w-none object-contain" title="Mestrado Profissional PROFÁGUA">
+      <img src="./img/logo_capes.png" alt="Logo CAPES" class="h-9 sm:h-12 w-auto max-w-[130px] sm:max-w-none object-contain" title="CAPES">
+      <img src="./img/logo_ana.png" alt="Logo ANA" class="h-9 sm:h-12 w-auto max-w-[130px] sm:max-w-none object-contain" title="Agência Nacional de Águas e Saneamento Básico (ANA)">
     </section>
 
     <!-- HERO BANNER VIBRANTE COM O MASCOTE HIDRO -->
-    <section class="bg-gradient-to-br from-sky-600 via-blue-700 to-indigo-900 rounded-3xl p-7 sm:p-11 text-white shadow-xl relative overflow-hidden">
+    <section class="bg-gradient-to-br from-sky-600 via-blue-700 to-indigo-900 rounded-3xl p-5 sm:p-11 text-white shadow-xl relative overflow-hidden">
       <div class="absolute -top-24 -right-24 w-80 h-80 bg-cyan-300/20 rounded-full blur-3xl pointer-events-none"></div>
       <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-emerald-400/20 rounded-full blur-3xl pointer-events-none"></div>
 
-      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-8 space-y-5">
-          <div class="inline-flex flex-wrap items-center gap-2">
-            <span class="px-3.5 py-1 text-xs font-bold rounded-full bg-white/15 backdrop-blur border border-white/25 text-cyan-100">💧 Cartilha Digital Interativa</span>
-            <span class="px-3.5 py-1 text-xs font-bold rounded-full bg-emerald-400/20 border border-emerald-300/40 text-emerald-100">🌎 Para Todos os Públicos &bull; Acesso Livre</span>
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
+        <div class="lg:col-span-8 space-y-4 sm:space-y-5 text-center lg:text-left">
+          <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2">
+            <span class="px-3 py-1 text-[11px] sm:text-xs font-bold rounded-full bg-white/15 backdrop-blur border border-white/25 text-cyan-100">💧 Cartilha Digital Interativa</span>
+            <span class="px-3 py-1 text-[11px] sm:text-xs font-bold rounded-full bg-emerald-400/20 border border-emerald-300/40 text-emerald-100">🌎 Para Todos os Públicos &bull; Acesso Livre</span>
           </div>
 
-          <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white leading-snug">
+          <h1 class="font-display text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-snug">
             De olho na água do Brasil e de Mato Grosso!
           </h1>
 
-          <p class="text-sky-100 text-base sm:text-lg leading-relaxed max-w-2xl">
+          <p class="text-sky-100 text-sm sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
             Aprenda de forma rápida, visual e descomplicada como usar os principais sites públicos gratuitos para acompanhar <strong class="text-white">rios, chuvas, clima e alertas ambientais</strong> em tempo real.
           </p>
 
-          <div class="flex flex-wrap items-center gap-3 pt-1">
-            <a href="#explorar" class="px-6 py-3 rounded-2xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-sm shadow-lg shadow-emerald-500/30 transition hover:-translate-y-0.5 flex items-center gap-2">
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-1">
+            <a href="#explorar" class="w-full sm:w-auto justify-center px-6 py-3.5 sm:py-3 rounded-2xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-sm shadow-lg shadow-emerald-500/30 transition hover:-translate-y-0.5 flex items-center gap-2">
               <span>🚀 Começar a Explorar</span>
             </a>
-            <a href="#missao" class="px-5 py-3 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-bold text-sm border border-white/25 backdrop-blur transition flex items-center gap-2">
+            <a href="#missao" class="w-full sm:w-auto justify-center px-5 py-3.5 sm:py-3 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-bold text-sm border border-white/25 backdrop-blur transition flex items-center gap-2">
               <span>🔎 Missão na Minha Cidade</span>
             </a>
           </div>
         </div>
 
         <!-- MASCOTE + BALÃO DE FALA -->
-        <div class="lg:col-span-4 flex flex-col items-center justify-center relative">
+        <div class="lg:col-span-4 flex flex-col items-center justify-center relative pt-2 lg:pt-0">
           <div class="bg-white text-slate-800 rounded-2xl px-4 py-3 shadow-lg border-2 border-cyan-200 max-w-xs text-center relative mb-3">
             <p class="text-xs sm:text-sm font-bold leading-snug">
               "Oi! Eu sou o <span class="text-sky-600">Hidro</span>! 👋 Vou te mostrar onde clicar para descobrir tudo sobre a água da sua cidade!"
             </p>
             <div class="w-3.5 h-3.5 bg-white border-r-2 border-b-2 border-cyan-200 rotate-45 absolute -bottom-2 left-1/2 -translate-x-1/2"></div>
           </div>
-          <img src="./img/mascote_hidro.png" alt="Hidro - Mascote da Cartilha das Águas" class="w-44 sm:w-52 h-auto drop-shadow-2xl mascot-float">
+          <img src="./img/mascote_hidro.png" alt="Hidro - Mascote da Cartilha das Águas" class="w-36 sm:w-48 lg:w-52 h-auto drop-shadow-2xl mascot-float">
         </div>
       </div>
     </section>
@@ -413,21 +417,21 @@
         <p class="text-sm sm:text-base text-slate-600">Clique nas abas abaixo para ver telas reais, aprender a mexer e ampliar qualquer imagem em alta definição.</p>
       </div>
 
-      <!-- BOTÕES DE ABAS INTERATIVAS ACESSÍVEIS (GEOPORTAL SEMA-MT EM DESTAQUE PRINCIPAL) -->
-      <div class="flex flex-wrap items-center justify-center gap-2.5 no-print" role="tablist" aria-label="Sistemas de Recursos Hídricos">
-        <button onclick="selectTab('sema')" id="btn-sema" role="tab" aria-selected="true" aria-controls="tab-sema" class="tab-btn active px-5 py-3 rounded-2xl font-bold text-sm bg-emerald-600 text-white transition cursor-pointer flex items-center gap-2">
+      <!-- BOTÕES DE ABAS INTERATIVAS ACESSÍVEIS (GRID 2 COLUNAS NO CELULAR, LINHA NO PC) -->
+      <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-center gap-2 sm:gap-2.5 no-print" role="tablist" aria-label="Sistemas de Recursos Hídricos">
+        <button onclick="selectTab('sema')" id="btn-sema" role="tab" aria-selected="true" aria-controls="tab-sema" class="tab-btn active col-span-2 sm:col-span-1 min-h-[46px] px-4 sm:px-5 py-2.5 rounded-2xl font-bold text-xs sm:text-sm bg-emerald-600 text-white transition cursor-pointer flex items-center justify-center gap-1.5">
           <span>🗺️</span><span>Geoportal SEMA-MT</span><span class="px-1.5 py-0.5 rounded-full bg-white/20 text-[10px] font-extrabold">⭐ MT</span>
         </button>
-        <button onclick="selectTab('hidroweb')" id="btn-hidroweb" role="tab" aria-selected="false" aria-controls="tab-hidroweb" class="tab-btn px-5 py-3 rounded-2xl font-bold text-sm bg-white text-slate-700 border border-slate-200 hover:border-cyan-400 hover:bg-cyan-50 transition cursor-pointer flex items-center gap-2">
-          <span>🌊</span><span>HidroWeb (ANA)</span>
+        <button onclick="selectTab('hidroweb')" id="btn-hidroweb" role="tab" aria-selected="false" aria-controls="tab-hidroweb" class="tab-btn min-h-[46px] px-3 sm:px-5 py-2.5 rounded-2xl font-bold text-xs sm:text-sm bg-white text-slate-700 border border-slate-200 hover:border-cyan-400 hover:bg-cyan-50 transition cursor-pointer flex items-center justify-center gap-1.5">
+          <span>🌊</span><span>HidroWeb</span>
         </button>
-        <button onclick="selectTab('inmet')" id="btn-inmet" role="tab" aria-selected="false" aria-controls="tab-inmet" class="tab-btn px-5 py-3 rounded-2xl font-bold text-sm bg-white text-slate-700 border border-slate-200 hover:border-amber-400 hover:bg-amber-50 transition cursor-pointer flex items-center gap-2">
-          <span>🌤️</span><span>INMET (Clima)</span>
+        <button onclick="selectTab('inmet')" id="btn-inmet" role="tab" aria-selected="false" aria-controls="tab-inmet" class="tab-btn min-h-[46px] px-3 sm:px-5 py-2.5 rounded-2xl font-bold text-xs sm:text-sm bg-white text-slate-700 border border-slate-200 hover:border-amber-400 hover:bg-amber-50 transition cursor-pointer flex items-center justify-center gap-1.5">
+          <span>🌤️</span><span>INMET</span>
         </button>
-        <button onclick="selectTab('cemaden')" id="btn-cemaden" role="tab" aria-selected="false" aria-controls="tab-cemaden" class="tab-btn px-5 py-3 rounded-2xl font-bold text-sm bg-white text-slate-700 border border-slate-200 hover:border-purple-400 hover:bg-purple-50 transition cursor-pointer flex items-center gap-2">
-          <span>⚠️</span><span>CEMADEN (Alertas)</span>
+        <button onclick="selectTab('cemaden')" id="btn-cemaden" role="tab" aria-selected="false" aria-controls="tab-cemaden" class="tab-btn min-h-[46px] px-3 sm:px-5 py-2.5 rounded-2xl font-bold text-xs sm:text-sm bg-white text-slate-700 border border-slate-200 hover:border-purple-400 hover:bg-purple-50 transition cursor-pointer flex items-center justify-center gap-1.5">
+          <span>⚠️</span><span>CEMADEN</span>
         </button>
-        <button onclick="selectTab('todos')" id="btn-todos" role="tab" aria-selected="false" class="tab-btn px-4 py-3 rounded-2xl font-bold text-xs bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer">
+        <button onclick="selectTab('todos')" id="btn-todos" role="tab" aria-selected="false" class="tab-btn min-h-[46px] px-3 sm:px-4 py-2.5 rounded-2xl font-bold text-xs bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer flex items-center justify-center">
           Ver Todos
         </button>
       </div>
@@ -837,14 +841,40 @@
       </div>
     </section>
 
-    <!-- RESUMO RÁPIDO: QUAL SITE USAR? -->
-    <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-sky-100 space-y-5">
+    <!-- RESUMO RÁPIDO: QUAL SITE USAR? (CARDS NO CELULAR + TABELA NO PC) -->
+    <section class="bg-white rounded-3xl p-5 sm:p-8 shadow-sm border border-sky-100 space-y-5">
       <div>
         <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600">Guia de Bolso</span>
-        <h2 class="font-display text-2xl font-bold text-slate-900">Qual site escolher para a minha pesquisa?</h2>
+        <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900">Qual site escolher para a minha pesquisa?</h2>
       </div>
-      <div class="overflow-x-auto rounded-2xl border border-slate-200">
-        <table class="w-full text-left text-xs sm:text-sm border-collapse">
+
+      <!-- Versão Mobile (Cards sem rolagem lateral) -->
+      <div class="grid grid-cols-1 gap-3 md:hidden">
+        <a href="https://geoportal.sema.mt.gov.br/" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-300 space-y-1">
+          <div class="font-extrabold text-sm text-emerald-800">🗺️ Geoportal SEMA-MT ⭐ ↗</div>
+          <div class="text-xs font-bold text-slate-800">Onde nascem os córregos e quem usa água em MT?</div>
+          <p class="text-xs text-slate-600">Mapas super detalhados (1:25.000), biomas, parques e outorgas.</p>
+        </a>
+        <a href="https://www.snirh.gov.br/hidroweb" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-sky-50 border border-sky-200 space-y-1">
+          <div class="font-extrabold text-sm text-cyan-800">🌊 HidroWeb (ANA) ↗</div>
+          <div class="text-xs font-bold text-slate-800">Quanto de água passa em um rio ao longo dos anos?</div>
+          <p class="text-xs text-slate-600">Histórico de vazão, nível dos rios, chuvas e planilhas gratuitas.</p>
+        </a>
+        <a href="https://tempo.inmet.gov.br/" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-amber-50 border border-amber-200 space-y-1">
+          <div class="font-extrabold text-sm text-amber-800">🌤️ Portal INMET ↗</div>
+          <div class="text-xs font-bold text-slate-800">Qual foi a temperatura, umidade e chuva hoje?</div>
+          <p class="text-xs text-slate-600">Imagens de satélite GOES e gráficos hora a hora das cidades.</p>
+        </a>
+        <a href="https://www.cemaden.gov.br/mapainterativo/" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-purple-50 border border-purple-200 space-y-1">
+          <div class="font-extrabold text-sm text-purple-800">⚠️ CEMADEN ↗</div>
+          <div class="text-xs font-bold text-slate-800">Há risco de chuva extrema ou alagamento agora?</div>
+          <p class="text-xs text-slate-600">Mapa colorido de alerta de chuvas fortes nas últimas 24h.</p>
+        </a>
+      </div>
+
+      <!-- Versão PC / Tablet (Tabela Completa) -->
+      <div class="hidden md:block overflow-x-auto rounded-2xl border border-slate-200">
+        <table class="w-full text-left text-sm border-collapse">
           <thead>
             <tr class="bg-sky-900 text-white">
               <th class="p-3.5 font-bold">O que você precisa descobrir?</th>
@@ -853,15 +883,15 @@
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-200">
+            <tr class="bg-emerald-50/40 hover:bg-emerald-50 transition">
+              <td class="p-3.5 font-bold text-slate-800">Onde nascem os córregos e quem usa água em MT?</td>
+              <td class="p-3.5"><a href="https://geoportal.sema.mt.gov.br/" target="_blank" rel="noopener noreferrer" class="font-extrabold text-emerald-700 hover:underline">🗺️ Geoportal SEMA-MT ⭐ ↗</a></td>
+              <td class="p-3.5 text-slate-600">Mapas super detalhados (1:25.000), biomas, parques e outorgas.</td>
+            </tr>
             <tr class="hover:bg-sky-50/50 transition">
               <td class="p-3.5 font-bold text-slate-800">Quanto de água passa em um rio ao longo dos anos?</td>
               <td class="p-3.5"><a href="https://www.snirh.gov.br/hidroweb" target="_blank" rel="noopener noreferrer" class="font-extrabold text-cyan-700 hover:underline">🌊 HidroWeb (ANA) ↗</a></td>
               <td class="p-3.5 text-slate-600">Histórico de vazão, nível dos rios, chuvas e planilhas gratuitas.</td>
-            </tr>
-            <tr class="hover:bg-emerald-50/50 transition">
-              <td class="p-3.5 font-bold text-slate-800">Onde nascem os córregos e quem usa água em MT?</td>
-              <td class="p-3.5"><a href="https://geoportal.sema.mt.gov.br/" target="_blank" rel="noopener noreferrer" class="font-extrabold text-emerald-700 hover:underline">🗺️ Geoportal SEMA-MT ↗</a></td>
-              <td class="p-3.5 text-slate-600">Mapas super detalhados (1:25.000), biomas, parques e outorgas.</td>
             </tr>
             <tr class="hover:bg-amber-50/50 transition">
               <td class="p-3.5 font-bold text-slate-800">Qual foi a temperatura, umidade e chuva hoje?</td>
@@ -1139,24 +1169,50 @@
   </main>
 
   <!-- RODAPÉ COM LOGOS, CREATIVE COMMONS E LINK OFICIAL PERMANENTE -->
-  <footer class="bg-slate-900 text-slate-300 py-10 mt-12 border-t border-slate-800 no-print">
+  <footer class="bg-slate-900 text-slate-300 pt-10 pb-24 md:pb-10 mt-12 border-t border-slate-800 no-print">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-6 text-center">
-      <div class="logo-ribbon bg-white/95 rounded-2xl px-6 py-3 inline-flex flex-wrap items-center justify-center gap-6 shadow-md">
-        <img src="./img/logo_unemat.png" alt="UNEMAT" class="h-8 sm:h-9 w-auto object-contain">
-        <img src="./img/logo_profagua.png" alt="PROFÁGUA" class="h-8 sm:h-9 w-auto object-contain">
-        <img src="./img/logo_capes.png" alt="CAPES" class="h-8 sm:h-9 w-auto object-contain">
-        <img src="./img/logo_ana.png" alt="ANA" class="h-8 sm:h-9 w-auto object-contain">
+      <div class="logo-ribbon bg-white/95 rounded-2xl px-5 py-3 grid grid-cols-2 sm:inline-flex sm:flex-wrap items-center justify-items-center justify-center gap-4 sm:gap-6 shadow-md">
+        <img src="./img/logo_unemat.png" alt="UNEMAT" class="h-8 sm:h-9 w-auto max-w-[120px] sm:max-w-none object-contain">
+        <img src="./img/logo_profagua.png" alt="PROFÁGUA" class="h-8 sm:h-9 w-auto max-w-[120px] sm:max-w-none object-contain">
+        <img src="./img/logo_capes.png" alt="CAPES" class="h-8 sm:h-9 w-auto max-w-[120px] sm:max-w-none object-contain">
+        <img src="./img/logo_ana.png" alt="ANA" class="h-8 sm:h-9 w-auto max-w-[120px] sm:max-w-none object-contain">
       </div>
       <div class="text-xs space-y-1.5">
         <p class="font-bold text-white text-sm">PROFÁGUA &bull; Mestrado Profissional em Rede Nacional em Gestão e Regulação de Recursos Hídricos</p>
         <p class="text-slate-400">Universidade do Estado de Mato Grosso (UNEMAT) &bull; Polo Cuiabá &bull; CAPES / ANA</p>
         <p class="text-slate-400">Licença Aberta Creative Commons <strong class="text-emerald-400">CC BY-NC-SA 4.0</strong> &mdash; Livre para uso educacional, comunitário e científico com crédito aos autores.</p>
-        <p class="text-cyan-400 pt-1">
+        <p class="text-cyan-400 pt-1 break-all">
           Link Oficial: <a href="https://anakumakura.github.io/cartilha_sistema_informacao_recursos_hidricos/" class="underline hover:text-white transition">https://anakumakura.github.io/cartilha_sistema_informacao_recursos_hidricos/</a>
         </p>
       </div>
     </div>
   </footer>
+
+  <!-- BARRA DE NAVEGAÇÃO INFERIOR FIXA PARA CELULAR (ESTILO APP MOBILE) -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-sky-200 shadow-lg px-2 py-1.5 no-print" aria-label="Atalhos rápidos no celular">
+    <div class="grid grid-cols-5 gap-1 text-center">
+      <a href="#topo" class="flex flex-col items-center justify-center py-1 rounded-xl text-slate-600 hover:bg-sky-50 hover:text-sky-700 transition">
+        <span class="text-base leading-none">🏠</span>
+        <span class="text-[10px] font-bold mt-0.5">Início</span>
+      </a>
+      <a href="#explorar" class="flex flex-col items-center justify-center py-1 rounded-xl text-emerald-700 bg-emerald-50/70 font-bold transition">
+        <span class="text-base leading-none">🗺️</span>
+        <span class="text-[10px] font-extrabold mt-0.5">Sistemas</span>
+      </a>
+      <a href="#missao" class="flex flex-col items-center justify-center py-1 rounded-xl text-slate-600 hover:bg-sky-50 hover:text-sky-700 transition">
+        <span class="text-base leading-none">🔎</span>
+        <span class="text-[10px] font-bold mt-0.5">Missão</span>
+      </a>
+      <a href="#glossario" class="flex flex-col items-center justify-center py-1 rounded-xl text-slate-600 hover:bg-sky-50 hover:text-sky-700 transition">
+        <span class="text-base leading-none">💡</span>
+        <span class="text-[10px] font-bold mt-0.5">Termos</span>
+      </a>
+      <a href="#quiz" class="flex flex-col items-center justify-center py-1 rounded-xl text-slate-600 hover:bg-sky-50 hover:text-sky-700 transition">
+        <span class="text-base leading-none">🎮</span>
+        <span class="text-[10px] font-bold mt-0.5">Quiz</span>
+      </a>
+    </div>
+  </nav>
 
   <!-- SCRIPTS INTERATIVOS (ACESSIBILIDADE, ABAS, MISSÃO, QUIZ GAMIFICADO E LIGHTBOX) -->
   <script>
