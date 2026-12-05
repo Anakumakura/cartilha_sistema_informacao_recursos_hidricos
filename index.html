@@ -8,16 +8,77 @@
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
+    html {
+      font-size: 16px;
+    }
+
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       color: #0f172a;
       background-color: #f0f9ff;
-      font-size: 16px;
       line-height: 1.65;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .font-display {
       font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Modo Alto Contraste (Acessibilidade WCAG) */
+    body.high-contrast {
+      background-color: #000000 !important;
+      color: #ffffff !important;
+    }
+    body.high-contrast header,
+    body.high-contrast section,
+    body.high-contrast nav,
+    body.high-contrast .bg-white,
+    body.high-contrast .bg-slate-50,
+    body.high-contrast .bg-sky-50,
+    body.high-contrast .bg-cyan-50\/70,
+    body.high-contrast .bg-cyan-50\/80,
+    body.high-contrast .bg-emerald-50,
+    body.high-contrast .bg-emerald-50\/70,
+    body.high-contrast .bg-emerald-50\/80,
+    body.high-contrast .bg-amber-50,
+    body.high-contrast .bg-amber-50\/70,
+    body.high-contrast .bg-amber-50\/80,
+    body.high-contrast .bg-purple-50,
+    body.high-contrast .bg-purple-50\/70,
+    body.high-contrast .bg-purple-50\/80 {
+      background: #0a0a0a !important;
+      color: #ffffff !important;
+      border-color: #fde047 !important;
+    }
+    body.high-contrast .logo-ribbon {
+      background: #ffffff !important;
+    }
+    body.high-contrast p,
+    body.high-contrast span,
+    body.high-contrast td,
+    body.high-contrast li,
+    body.high-contrast label,
+    body.high-contrast h1,
+    body.high-contrast h2,
+    body.high-contrast h3,
+    body.high-contrast h4 {
+      color: #ffffff !important;
+    }
+    body.high-contrast a,
+    body.high-contrast strong {
+      color: #fde047 !important;
+    }
+    body.high-contrast button {
+      border: 2px solid #fde047 !important;
+      color: #fde047 !important;
+      background-color: #111111 !important;
+    }
+    body.high-contrast button.active {
+      background-color: #fde047 !important;
+      color: #000000 !important;
+    }
+    body.high-contrast button.active span {
+      color: #000000 !important;
     }
 
     @keyframes floatSlow {
@@ -43,6 +104,17 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
+    .glossary-card .glossary-def {
+      display: none;
+    }
+    .glossary-card.open .glossary-def {
+      display: block;
+      animation: fadeSlideUp 0.25s ease-out;
+    }
+    .glossary-card.open .glossary-plus {
+      transform: rotate(45deg);
+    }
+
     /* Lightbox modal */
     .lightbox-modal {
       display: none;
@@ -62,6 +134,7 @@
     @media print {
       .no-print { display: none !important; }
       .tab-panel { display: block !important; break-inside: avoid; margin-bottom: 1.5rem; }
+      .glossary-card .glossary-def { display: block !important; }
       body { background: white !important; font-size: 11pt; }
     }
   </style>
@@ -69,7 +142,7 @@
 <body class="antialiased selection:bg-sky-400 selection:text-white">
 
   <!-- MODAL LIGHTBOX PARA ZOOM HD -->
-  <div id="lightbox" class="lightbox-modal no-print" onclick="closeLightbox(event)">
+  <div id="lightbox" class="lightbox-modal no-print" role="dialog" aria-modal="true" aria-label="Visualização ampliada da tela" onclick="closeLightbox(event)">
     <div class="relative max-w-6xl max-h-[95vh] w-full flex flex-col items-center" onclick="event.stopPropagation()">
       <div class="w-full flex items-center justify-between pb-3 text-white border-b border-slate-700/60 mb-3 gap-2">
         <div class="flex items-center gap-2 min-w-0">
@@ -92,24 +165,30 @@
     </div>
   </div>
 
-  <!-- BARRA SUPERIOR FIXA -->
+  <!-- BARRA SUPERIOR FIXA COM CONTROLES DE ACESSIBILIDADE -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-sky-100 shadow-xs no-print">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <a href="#topo" class="flex items-center gap-2.5 min-w-0">
-        <img src="./img/mascote_hidro.png" alt="Mascote Hidro" class="w-10 h-10 object-contain flex-shrink-0">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <a href="#topo" class="flex items-center gap-2 min-w-0">
+        <img src="./img/mascote_hidro.png" alt="Mascote Hidro" class="w-9 h-9 object-contain flex-shrink-0">
         <div class="min-w-0">
-          <div class="font-display font-bold text-sky-900 text-base sm:text-lg leading-tight truncate">Guia Interativo das Águas</div>
+          <div class="font-display font-bold text-sky-900 text-sm sm:text-base leading-tight truncate">Guia Interativo das Águas</div>
           <div class="text-[11px] text-sky-600 font-semibold truncate">PROFÁGUA &bull; UNEMAT Polo Cuiabá</div>
         </div>
       </a>
-      <nav class="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
-        <a href="#objetivo" class="hidden md:inline-flex px-3 py-1.5 text-xs font-bold rounded-full text-slate-600 hover:bg-sky-50 hover:text-sky-700 transition">Objetivo</a>
-        <a href="#explorar" class="px-3 py-1.5 text-xs font-bold rounded-full bg-sky-100 text-sky-800 hover:bg-sky-200 transition">Explorar Sistemas</a>
-        <a href="#sistemas-ana" class="hidden sm:inline-flex px-3 py-1.5 text-xs font-bold rounded-full text-slate-600 hover:bg-sky-50 hover:text-sky-700 transition">Portal ANA</a>
-        <a href="#quiz" class="hidden md:inline-flex px-3 py-1.5 text-xs font-bold rounded-full bg-emerald-100 text-emerald-800 hover:bg-emerald-200 transition">Quiz do Hidro</a>
-        <button onclick="window.print()" class="px-3 py-1.5 text-xs font-bold rounded-full bg-slate-900 hover:bg-slate-800 text-white transition cursor-pointer flex items-center gap-1">
-          <span>🖨️</span><span class="hidden sm:inline">PDF</span>
-        </button>
+
+      <nav class="flex items-center gap-1 sm:gap-1.5 flex-shrink-0" aria-label="Navegação principal">
+        <a href="#explorar" class="px-2.5 py-1.5 text-xs font-bold rounded-full bg-sky-100 text-sky-800 hover:bg-sky-200 transition">Explorar</a>
+        <a href="#missao" class="hidden md:inline-flex px-2.5 py-1.5 text-xs font-bold rounded-full text-slate-600 hover:bg-sky-50 hover:text-sky-700 transition">Missão</a>
+        <a href="#glossario" class="hidden lg:inline-flex px-2.5 py-1.5 text-xs font-bold rounded-full text-slate-600 hover:bg-sky-50 hover:text-sky-700 transition">Glossário</a>
+        <a href="#quiz" class="hidden sm:inline-flex px-2.5 py-1.5 text-xs font-bold rounded-full bg-emerald-100 text-emerald-800 hover:bg-emerald-200 transition">Quiz</a>
+
+        <!-- Barra de Acessibilidade (A-, A+, Alto Contraste) -->
+        <div class="flex items-center gap-1 pl-1.5 ml-1 border-l border-slate-200" role="group" aria-label="Controles de acessibilidade">
+          <button onclick="changeFontSize(-1)" title="Diminuir tamanho da letra" aria-label="Diminuir fonte" class="px-2 py-1 text-[11px] font-extrabold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">A-</button>
+          <button onclick="changeFontSize(1)" title="Aumentar tamanho da letra" aria-label="Aumentar fonte" class="px-2 py-1 text-[11px] font-extrabold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">A+</button>
+          <button onclick="toggleContrast()" id="btn-contrast" title="Alternar Alto Contraste" aria-label="Alternar modo alto contraste" aria-pressed="false" class="px-2 py-1 text-[11px] font-extrabold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">◐</button>
+          <button onclick="window.print()" title="Imprimir ou Salvar em PDF" aria-label="Imprimir ou gerar PDF" class="px-2.5 py-1 text-[11px] font-bold rounded-lg bg-slate-900 hover:bg-slate-800 text-white transition cursor-pointer">🖨️</button>
+        </div>
       </nav>
     </div>
   </header>
@@ -117,7 +196,7 @@
   <main id="topo" class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-10">
 
     <!-- FAIXA OFICIAL DE LOGOS INSTITUCIONAIS -->
-    <section class="bg-white rounded-2xl px-6 py-4 shadow-xs border border-sky-100 flex flex-wrap items-center justify-around gap-6">
+    <section class="logo-ribbon bg-white rounded-2xl px-6 py-4 shadow-xs border border-sky-100 flex flex-wrap items-center justify-around gap-6" aria-label="Instituições realizadoras">
       <img src="./img/logo_unemat.png" alt="Logo UNEMAT" class="h-10 sm:h-12 w-auto object-contain" title="Universidade do Estado de Mato Grosso (UNEMAT)">
       <img src="./img/logo_profagua.png" alt="Logo PROFÁGUA" class="h-10 sm:h-12 w-auto object-contain" title="Mestrado Profissional PROFÁGUA">
       <img src="./img/logo_capes.png" alt="Logo CAPES" class="h-10 sm:h-12 w-auto object-contain" title="CAPES">
@@ -133,7 +212,7 @@
         <div class="lg:col-span-8 space-y-5">
           <div class="inline-flex flex-wrap items-center gap-2">
             <span class="px-3.5 py-1 text-xs font-bold rounded-full bg-white/15 backdrop-blur border border-white/25 text-cyan-100">💧 Cartilha Digital Interativa</span>
-            <span class="px-3.5 py-1 text-xs font-bold rounded-full bg-emerald-400/20 border border-emerald-300/40 text-emerald-100">🎓 Para Estudantes, Professores e Cidadãos</span>
+            <span class="px-3.5 py-1 text-xs font-bold rounded-full bg-emerald-400/20 border border-emerald-300/40 text-emerald-100">🎓 Ensino Médio &bull; Professores &bull; Cidadãos</span>
           </div>
 
           <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white leading-snug">
@@ -148,8 +227,8 @@
             <a href="#explorar" class="px-6 py-3 rounded-2xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-sm shadow-lg shadow-emerald-500/30 transition hover:-translate-y-0.5 flex items-center gap-2">
               <span>🚀 Começar a Explorar</span>
             </a>
-            <a href="#quiz" class="px-5 py-3 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-bold text-sm border border-white/25 backdrop-blur transition flex items-center gap-2">
-              <span>🎮 Fazer o Quiz do Hidro</span>
+            <a href="#missao" class="px-5 py-3 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-bold text-sm border border-white/25 backdrop-blur transition flex items-center gap-2">
+              <span>🔎 Missão na Minha Cidade</span>
             </a>
           </div>
         </div>
@@ -167,10 +246,10 @@
       </div>
     </section>
 
-    <!-- OBJETIVO DO PRODUTO (BREVE E DIRETO) -->
-    <section id="objetivo" class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-sky-100">
+    <!-- OBJETIVO DO PRODUTO + SELO ODS 6 (AGENDA 2030) -->
+    <section id="objetivo" class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-sky-100 space-y-6">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-        <div class="md:col-span-7 space-y-3">
+        <div class="md:col-span-8 space-y-3">
           <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-sky-700 bg-sky-50 px-3 py-1 rounded-full border border-sky-200">
             🎯 Objetivo desta Cartilha
           </span>
@@ -182,27 +261,43 @@
           </p>
         </div>
 
-        <div class="md:col-span-5 grid grid-cols-2 gap-3">
-          <div class="p-4 rounded-2xl bg-sky-50 border border-sky-100 space-y-1">
-            <div class="text-2xl">🌊</div>
-            <div class="font-bold text-slate-900 text-sm">Rios do Brasil</div>
-            <p class="text-xs text-slate-600">Acompanhe níveis e vazões pela <strong class="text-sky-800">ANA</strong>.</p>
+        <!-- SELO OFICIAL ODS 6 (AGENDA 2030 ONU) -->
+        <div class="md:col-span-4">
+          <div class="rounded-2xl p-5 text-white shadow-md flex items-center gap-4" style="background: linear-gradient(135deg, #26BDE2 0%, #0284c7 100%);">
+            <div class="w-16 h-16 rounded-xl bg-white/20 border-2 border-white/40 flex flex-col items-center justify-center flex-shrink-0">
+              <span class="text-[10px] font-extrabold tracking-widest uppercase leading-none">ODS</span>
+              <span class="font-display text-3xl font-bold leading-none">6</span>
+            </div>
+            <div class="space-y-1">
+              <div class="text-xs font-extrabold uppercase tracking-wide text-cyan-50">Agenda 2030 &bull; ONU</div>
+              <div class="font-display font-bold text-base leading-tight">Água Potável e Saneamento</div>
+              <p class="text-[11px] text-white/90 leading-snug">Educação hídrica para gestão sustentável da água para todos.</p>
+            </div>
           </div>
-          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-100 space-y-1">
-            <div class="text-2xl">🗺️</div>
-            <div class="font-bold text-slate-900 text-sm">Mapas de MT</div>
-            <p class="text-xs text-slate-600">Veja nascentes e usos na <strong class="text-emerald-800">SEMA-MT</strong>.</p>
-          </div>
-          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-100 space-y-1">
-            <div class="text-2xl">🌤️</div>
-            <div class="font-bold text-slate-900 text-sm">Clima e Chuva</div>
-            <p class="text-xs text-slate-600">Satélites e gráficos do <strong class="text-amber-800">INMET</strong>.</p>
-          </div>
-          <div class="p-4 rounded-2xl bg-purple-50 border border-purple-100 space-y-1">
-            <div class="text-2xl">⚠️</div>
-            <div class="font-bold text-slate-900 text-sm">Alertas de Risco</div>
-            <p class="text-xs text-slate-600">Prevenção de cheias no <strong class="text-purple-800">CEMADEN</strong>.</p>
-          </div>
+        </div>
+      </div>
+
+      <!-- 4 Pilares rápidos -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
+        <div class="p-4 rounded-2xl bg-sky-50 border border-sky-100 space-y-1">
+          <div class="text-2xl">🌊</div>
+          <div class="font-bold text-slate-900 text-sm">Rios do Brasil</div>
+          <p class="text-xs text-slate-600">Níveis e vazões pela <strong class="text-sky-800">ANA</strong>.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-100 space-y-1">
+          <div class="text-2xl">🗺️</div>
+          <div class="font-bold text-slate-900 text-sm">Mapas de MT</div>
+          <p class="text-xs text-slate-600">Nascentes e usos na <strong class="text-emerald-800">SEMA-MT</strong>.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-amber-50 border border-amber-100 space-y-1">
+          <div class="text-2xl">🌤️</div>
+          <div class="font-bold text-slate-900 text-sm">Clima e Chuva</div>
+          <p class="text-xs text-slate-600">Satélites e gráficos do <strong class="text-amber-800">INMET</strong>.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-purple-50 border border-purple-100 space-y-1">
+          <div class="text-2xl">⚠️</div>
+          <div class="font-bold text-slate-900 text-sm">Alertas de Risco</div>
+          <p class="text-xs text-slate-600">Prevenção de cheias no <strong class="text-purple-800">CEMADEN</strong>.</p>
         </div>
       </div>
     </section>
@@ -264,7 +359,7 @@
       </div>
     </section>
 
-    <!-- EXPLORADOR DINÂMICO POR ABAS (SEM EXCESSO DE INFORMAÇÃO DE UMA VEZ) -->
+    <!-- EXPLORADOR DINÂMICO POR ABAS -->
     <section id="explorar" class="space-y-6">
       <div class="text-center space-y-2 max-w-2xl mx-auto">
         <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600">Passo a Passo Visual</span>
@@ -272,27 +367,27 @@
         <p class="text-sm sm:text-base text-slate-600">Clique nas abas abaixo para ver telas reais, aprender a mexer e ampliar qualquer imagem em alta definição.</p>
       </div>
 
-      <!-- BOTÕES DE ABAS INTERATIVAS -->
-      <div class="flex flex-wrap items-center justify-center gap-2.5 no-print" role="tablist">
-        <button onclick="selectTab('hidroweb')" id="btn-hidroweb" class="tab-btn active px-5 py-3 rounded-2xl font-bold text-sm bg-cyan-600 text-white transition cursor-pointer flex items-center gap-2">
+      <!-- BOTÕES DE ABAS INTERATIVAS ACESSÍVEIS -->
+      <div class="flex flex-wrap items-center justify-center gap-2.5 no-print" role="tablist" aria-label="Sistemas de Recursos Hídricos">
+        <button onclick="selectTab('hidroweb')" id="btn-hidroweb" role="tab" aria-selected="true" aria-controls="tab-hidroweb" class="tab-btn active px-5 py-3 rounded-2xl font-bold text-sm bg-cyan-600 text-white transition cursor-pointer flex items-center gap-2">
           <span>🌊</span><span>HidroWeb (ANA)</span>
         </button>
-        <button onclick="selectTab('sema')" id="btn-sema" class="tab-btn px-5 py-3 rounded-2xl font-bold text-sm bg-white text-slate-700 border border-slate-200 hover:border-emerald-400 hover:bg-emerald-50 transition cursor-pointer flex items-center gap-2">
+        <button onclick="selectTab('sema')" id="btn-sema" role="tab" aria-selected="false" aria-controls="tab-sema" class="tab-btn px-5 py-3 rounded-2xl font-bold text-sm bg-white text-slate-700 border border-slate-200 hover:border-emerald-400 hover:bg-emerald-50 transition cursor-pointer flex items-center gap-2">
           <span>🗺️</span><span>Geoportal SEMA-MT</span>
         </button>
-        <button onclick="selectTab('inmet')" id="btn-inmet" class="tab-btn px-5 py-3 rounded-2xl font-bold text-sm bg-white text-slate-700 border border-slate-200 hover:border-amber-400 hover:bg-amber-50 transition cursor-pointer flex items-center gap-2">
+        <button onclick="selectTab('inmet')" id="btn-inmet" role="tab" aria-selected="false" aria-controls="tab-inmet" class="tab-btn px-5 py-3 rounded-2xl font-bold text-sm bg-white text-slate-700 border border-slate-200 hover:border-amber-400 hover:bg-amber-50 transition cursor-pointer flex items-center gap-2">
           <span>🌤️</span><span>INMET (Clima)</span>
         </button>
-        <button onclick="selectTab('cemaden')" id="btn-cemaden" class="tab-btn px-5 py-3 rounded-2xl font-bold text-sm bg-white text-slate-700 border border-slate-200 hover:border-purple-400 hover:bg-purple-50 transition cursor-pointer flex items-center gap-2">
+        <button onclick="selectTab('cemaden')" id="btn-cemaden" role="tab" aria-selected="false" aria-controls="tab-cemaden" class="tab-btn px-5 py-3 rounded-2xl font-bold text-sm bg-white text-slate-700 border border-slate-200 hover:border-purple-400 hover:bg-purple-50 transition cursor-pointer flex items-center gap-2">
           <span>⚠️</span><span>CEMADEN (Alertas)</span>
         </button>
-        <button onclick="selectTab('todos')" id="btn-todos" class="tab-btn px-4 py-3 rounded-2xl font-bold text-xs bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer">
+        <button onclick="selectTab('todos')" id="btn-todos" role="tab" aria-selected="false" class="tab-btn px-4 py-3 rounded-2xl font-bold text-xs bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer">
           Ver Todos
         </button>
       </div>
 
       <!-- ==================== PAINEL 1: HIDROWEB (ANA) ==================== -->
-      <div id="tab-hidroweb" class="tab-panel panel-anim space-y-6">
+      <div id="tab-hidroweb" role="tabpanel" aria-labelledby="btn-hidroweb" class="tab-panel panel-anim space-y-6">
         <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-cyan-200 space-y-6">
           <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
             <div class="space-y-1">
@@ -304,7 +399,6 @@
             </a>
           </div>
 
-          <!-- Dica do Mascote -->
           <div class="flex items-center gap-4 bg-cyan-50/80 border border-cyan-200 rounded-2xl p-4">
             <img src="./img/mascote_hidro.png" alt="Dica do Hidro" class="w-14 h-14 object-contain flex-shrink-0">
             <div class="text-xs sm:text-sm text-slate-700">
@@ -312,7 +406,6 @@
             </div>
           </div>
 
-          <!-- 2 Cards principais com prints grandes clicáveis -->
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div class="rounded-2xl border border-slate-200 overflow-hidden bg-slate-50 flex flex-col">
               <div class="bg-slate-900 p-2 relative group cursor-zoom-in" onclick="openLightbox('./img/sharp_print_hidroweb_busca_mt.jpg', 'HidroWeb: Buscando rios e estações de Mato Grosso')">
@@ -337,7 +430,6 @@
             </div>
           </div>
 
-          <!-- Para trabalhos escolares e pesquisa (Downloads e API) -->
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div class="rounded-2xl border border-slate-200 overflow-hidden bg-slate-50 flex flex-col">
               <div class="bg-slate-900 p-2 relative group cursor-zoom-in" onclick="openLightbox('./img/sharp_print_hidroweb_downloads.png', 'HidroWeb: Baixando dados para planilhas e trabalhos')">
@@ -365,7 +457,7 @@
       </div>
 
       <!-- ==================== PAINEL 2: GEOPORTAL SEMA-MT ==================== -->
-      <div id="tab-sema" class="tab-panel panel-anim hidden space-y-6">
+      <div id="tab-sema" role="tabpanel" aria-labelledby="btn-sema" class="tab-panel panel-anim hidden space-y-6">
         <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-emerald-200 space-y-6">
           <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
             <div class="space-y-1">
@@ -422,7 +514,7 @@
       </div>
 
       <!-- ==================== PAINEL 3: INMET ==================== -->
-      <div id="tab-inmet" class="tab-panel panel-anim hidden space-y-6">
+      <div id="tab-inmet" role="tabpanel" aria-labelledby="btn-inmet" class="tab-panel panel-anim hidden space-y-6">
         <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-amber-200 space-y-6">
           <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
             <div class="space-y-1">
@@ -468,7 +560,7 @@
       </div>
 
       <!-- ==================== PAINEL 4: CEMADEN ==================== -->
-      <div id="tab-cemaden" class="tab-panel panel-anim hidden space-y-6">
+      <div id="tab-cemaden" role="tabpanel" aria-labelledby="btn-cemaden" class="tab-panel panel-anim hidden space-y-6">
         <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-purple-200 space-y-6">
           <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
             <div class="space-y-1">
@@ -519,13 +611,144 @@
       </div>
     </section>
 
+    <!-- MISSÃO PRÁTICA MÃO NA MASSA (METODOLOGIA ATIVA + BNCC ENSINO MÉDIO) -->
+    <section id="missao" class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-sky-200 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-extrabold">🔎 Atividade Mão na Massa</span>
+            <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-[11px] font-bold">Alinhada à BNCC (Ensino Médio)</span>
+          </div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">Missão do Hidro: Investigue a sua Cidade!</h2>
+          <p class="text-xs sm:text-sm text-slate-600">Que tal virar um investigador ambiental por 10 minutos? Marque cada tarefa conforme for completando:</p>
+        </div>
+        <div class="bg-sky-50 border border-sky-200 rounded-2xl px-4 py-2.5 text-center min-w-[140px]">
+          <div class="text-[11px] font-bold uppercase text-sky-700">Progresso</div>
+          <div id="mission-count" class="font-display text-2xl font-bold text-sky-900">0 / 4</div>
+        </div>
+      </div>
+
+      <!-- Barra de Progresso -->
+      <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+        <div id="mission-bar" class="h-full bg-gradient-to-r from-sky-500 to-emerald-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <label class="flex items-start gap-3.5 p-4 rounded-2xl bg-slate-50 hover:bg-emerald-50/60 border border-slate-200 cursor-pointer transition">
+          <input type="checkbox" onchange="updateMission()" class="mission-check mt-1 w-5 h-5 rounded accent-emerald-600 cursor-pointer">
+          <div class="space-y-1">
+            <div class="font-extrabold text-sm text-slate-900">1. Descubra o rio mais próximo da sua escola</div>
+            <p class="text-xs text-slate-600">Abra o <a href="https://geoportal.sema.mt.gov.br/" target="_blank" rel="noopener noreferrer" class="font-bold text-emerald-700 underline">Geoportal SEMA-MT ↗</a>, ative <em>Cursos d'Água</em> e dê zoom no seu município.</p>
+          </div>
+        </label>
+
+        <label class="flex items-start gap-3.5 p-4 rounded-2xl bg-slate-50 hover:bg-amber-50/60 border border-slate-200 cursor-pointer transition">
+          <input type="checkbox" onchange="updateMission()" class="mission-check mt-1 w-5 h-5 rounded accent-amber-500 cursor-pointer">
+          <div class="space-y-1">
+            <div class="font-extrabold text-sm text-slate-900">2. Veja a temperatura e umidade de hoje</div>
+            <p class="text-xs text-slate-600">Acesse o <a href="https://tempo.inmet.gov.br/" target="_blank" rel="noopener noreferrer" class="font-bold text-amber-700 underline">Portal INMET ↗</a>, clique na estação mais próxima de você e confira o gráfico horário.</p>
+          </div>
+        </label>
+
+        <label class="flex items-start gap-3.5 p-4 rounded-2xl bg-slate-50 hover:bg-purple-50/60 border border-slate-200 cursor-pointer transition">
+          <input type="checkbox" onchange="updateMission()" class="mission-check mt-1 w-5 h-5 rounded accent-purple-600 cursor-pointer">
+          <div class="space-y-1">
+            <div class="font-extrabold text-sm text-slate-900">3. Confira se choveu nas últimas 24 horas</div>
+            <p class="text-xs text-slate-600">Entre no <a href="https://www.cemaden.gov.br/mapainterativo/" target="_blank" rel="noopener noreferrer" class="font-bold text-purple-700 underline">Mapa CEMADEN ↗</a> e veja a cor dos sensores de chuva no seu município.</p>
+          </div>
+        </label>
+
+        <label class="flex items-start gap-3.5 p-4 rounded-2xl bg-slate-50 hover:bg-cyan-50/60 border border-slate-200 cursor-pointer transition">
+          <input type="checkbox" onchange="updateMission()" class="mission-check mt-1 w-5 h-5 rounded accent-cyan-600 cursor-pointer">
+          <div class="space-y-1">
+            <div class="font-extrabold text-sm text-slate-900">4. Encontre uma estação de rio da ANA</div>
+            <p class="text-xs text-slate-600">Pesquise <strong>MATO GROSSO</strong> no <a href="https://www.snirh.gov.br/hidroweb" target="_blank" rel="noopener noreferrer" class="font-bold text-cyan-700 underline">HidroWeb ↗</a> e anote o nome de uma estação da sua bacia.</p>
+          </div>
+        </label>
+      </div>
+
+      <div id="mission-complete" class="hidden p-4 rounded-2xl bg-emerald-100 border border-emerald-300 text-emerald-950 font-bold text-sm flex items-center gap-3">
+        <span class="text-2xl">🎉</span>
+        <span>Missão cumprida! Você acabou de fazer uma investigação real com dados oficiais de Mato Grosso e do Brasil!</span>
+      </div>
+    </section>
+
+    <!-- GLOSSÁRIO DESCOMPLICADO DO HIDRO (FLASHCARDS CLICÁVEIS) -->
+    <section id="glossario" class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-sky-100 space-y-5">
+      <div class="space-y-1">
+        <span class="px-3 py-1 rounded-full bg-cyan-100 text-cyan-800 text-xs font-extrabold">💡 Tradutor de Termos</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">Glossário Descomplicado do Hidro</h2>
+        <p class="text-xs sm:text-sm text-slate-600">Encontrou alguma palavra diferente nos sites? Clique nos cartões abaixo para descobrir o significado em 10 segundos:</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+        <button type="button" onclick="this.classList.toggle('open')" class="glossary-card text-left p-4 rounded-2xl bg-sky-50/70 hover:bg-sky-100/70 border border-sky-200 transition cursor-pointer">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-extrabold text-sm text-sky-950">🏞️ Bacia Hidrográfica</span>
+            <span class="glossary-plus text-sky-600 font-extrabold text-lg transition-transform">+</span>
+          </div>
+          <p class="glossary-def text-xs text-slate-700 mt-2.5 pt-2.5 border-t border-sky-200/80 leading-relaxed">
+            É toda a área de terra onde a água da chuva escorre até chegar a um mesmo rio principal — como um "funil natural". Ex.: Bacia do Rio Cuiabá.
+          </p>
+        </button>
+
+        <button type="button" onclick="this.classList.toggle('open')" class="glossary-card text-left p-4 rounded-2xl bg-cyan-50/70 hover:bg-cyan-100/70 border border-cyan-200 transition cursor-pointer">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-extrabold text-sm text-cyan-950">🌊 Vazão (m³/s)</span>
+            <span class="glossary-plus text-cyan-600 font-extrabold text-lg transition-transform">+</span>
+          </div>
+          <p class="glossary-def text-xs text-slate-700 mt-2.5 pt-2.5 border-t border-cyan-200/80 leading-relaxed">
+            É o volume de água que passa por um trecho do rio a cada segundo. Serve para saber se o rio está cheio ou enfrentando seca.
+          </p>
+        </button>
+
+        <button type="button" onclick="this.classList.toggle('open')" class="glossary-card text-left p-4 rounded-2xl bg-emerald-50/70 hover:bg-emerald-100/70 border border-emerald-200 transition cursor-pointer">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-extrabold text-sm text-emerald-950">📜 Outorga de Água</span>
+            <span class="glossary-plus text-emerald-600 font-extrabold text-lg transition-transform">+</span>
+          </div>
+          <p class="glossary-def text-xs text-slate-700 mt-2.5 pt-2.5 border-t border-emerald-200/80 leading-relaxed">
+            É a autorização oficial dada pelo governo (ANA ou SEMA-MT) para que fazendas, indústrias ou cidades usem água de rios ou poços sem prejudicar o meio ambiente.
+          </p>
+        </button>
+
+        <button type="button" onclick="this.classList.toggle('open')" class="glossary-card text-left p-4 rounded-2xl bg-teal-50/70 hover:bg-teal-100/70 border border-teal-200 transition cursor-pointer">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-extrabold text-sm text-teal-950">🌿 APP (Mata Ciliar)</span>
+            <span class="glossary-plus text-teal-600 font-extrabold text-lg transition-transform">+</span>
+          </div>
+          <p class="glossary-def text-xs text-slate-700 mt-2.5 pt-2.5 border-t border-teal-200/80 leading-relaxed">
+            Área de Preservação Permanente: é a vegetação que fica nas margens dos rios e nascentes, funcionando como "cílios" que protegem a água contra erosão e poluição.
+          </p>
+        </button>
+
+        <button type="button" onclick="this.classList.toggle('open')" class="glossary-card text-left p-4 rounded-2xl bg-purple-50/70 hover:bg-purple-100/70 border border-purple-200 transition cursor-pointer">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-extrabold text-sm text-purple-950">🌧️ Pluviômetro (mm)</span>
+            <span class="glossary-plus text-purple-600 font-extrabold text-lg transition-transform">+</span>
+          </div>
+          <p class="glossary-def text-xs text-slate-700 mt-2.5 pt-2.5 border-t border-purple-200/80 leading-relaxed">
+            Aparelho que mede quanto choveu. <strong>1 milímetro (mm)</strong> de chuva significa 1 litro de água acumulado em cada metro quadrado de chão!
+          </p>
+        </button>
+
+        <button type="button" onclick="this.classList.toggle('open')" class="glossary-card text-left p-4 rounded-2xl bg-amber-50/70 hover:bg-amber-100/70 border border-amber-200 transition cursor-pointer">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-extrabold text-sm text-amber-950">📡 Estação Telemétrica (PCD)</span>
+            <span class="glossary-plus text-amber-600 font-extrabold text-lg transition-transform">+</span>
+          </div>
+          <p class="glossary-def text-xs text-slate-700 mt-2.5 pt-2.5 border-t border-amber-200/80 leading-relaxed">
+            Plataforma automática instalada perto de rios ou cidades que envia dados de chuva e nível da água pela internet ou satélite em tempo real.
+          </p>
+        </button>
+      </div>
+    </section>
+
     <!-- RESUMO RÁPIDO: QUAL SITE USAR? -->
     <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-sky-100 space-y-5">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600">Guia de Bolso</span>
-          <h2 class="font-display text-2xl font-bold text-slate-900">Qual site escolher para a minha pesquisa?</h2>
-        </div>
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600">Guia de Bolso</span>
+        <h2 class="font-display text-2xl font-bold text-slate-900">Qual site escolher para a minha pesquisa?</h2>
       </div>
       <div class="overflow-x-auto rounded-2xl border border-slate-200">
         <table class="w-full text-left text-xs sm:text-sm border-collapse">
@@ -562,7 +785,7 @@
       </div>
     </section>
 
-    <!-- CATÁLOGO COMPLETO DE SISTEMAS DA ANA (SNIRH) - COMPACTO E ORGANIZADO -->
+    <!-- CATÁLOGO COMPLETO DE SISTEMAS DA ANA (SNIRH) -->
     <section id="sistemas-ana" class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-sky-100 space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
         <div class="space-y-1">
@@ -614,7 +837,6 @@
         </a>
       </div>
 
-      <!-- Mais ferramentas técnicas em acordeão discreto para não poluir a tela -->
       <details class="rounded-2xl bg-slate-50 border border-slate-200 p-4">
         <summary class="cursor-pointer font-bold text-xs sm:text-sm text-sky-800 select-none flex items-center justify-between">
           <span>🛠️ Ferramentas extras para pesquisa avançada (HIDRO, SIADH, FRST e Fichas de Campo)</span>
@@ -641,70 +863,112 @@
       </details>
     </section>
 
-    <!-- QUIZ INTERATIVO DO MASCOTE HIDRO (ATRATIVO PARA JOVENS) -->
+    <!-- QUIZ GAMIFICADO DO MASCOTE HIDRO (4 PERGUNTAS + MEDALHA DIGITAL) -->
     <section id="quiz" class="bg-gradient-to-br from-emerald-50 via-cyan-50 to-sky-50 rounded-3xl p-6 sm:p-8 shadow-sm border border-cyan-200 space-y-6 no-print">
-      <div class="flex flex-col sm:flex-row items-center gap-4">
-        <img src="./img/mascote_hidro.png" alt="Hidro Quiz" class="w-20 h-20 object-contain flex-shrink-0 mascot-float">
-        <div class="text-center sm:text-left">
-          <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">🎮 Desafio Rápido</span>
-          <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Teste o que você aprendeu com o Hidro!</h2>
-          <p class="text-xs sm:text-sm text-slate-600">Clique nas respostas corretas e veja se você já domina os sistemas de água do Brasil.</p>
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex flex-col sm:flex-row items-center gap-4">
+          <img src="./img/mascote_hidro.png" alt="Hidro Quiz" class="w-20 h-20 object-contain flex-shrink-0 mascot-float">
+          <div class="text-center sm:text-left">
+            <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">🎮 Desafio Gamificado</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Teste o que você aprendeu com o Hidro!</h2>
+            <p class="text-xs sm:text-sm text-slate-600">Acerte as 4 perguntas para desbloquear a sua medalha de Guardião das Águas.</p>
+          </div>
+        </div>
+        <div class="bg-white border border-cyan-200 rounded-2xl px-5 py-3 text-center shadow-xs flex-shrink-0">
+          <div class="text-[11px] font-bold uppercase text-cyan-700">Sua Pontuação</div>
+          <div id="quiz-score" class="font-display text-2xl font-bold text-slate-900">0 / 4</div>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <!-- Pergunta 1 -->
-        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-3">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Pergunta 1 (CEMADEN) -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-3" data-quiz="q1">
           <div class="font-extrabold text-sm text-slate-900">1. Começou uma chuva muito forte na sua cidade! Qual site mostra os alertas de risco de alagamento?</div>
           <div class="space-y-2 text-xs">
-            <button onclick="checkAnswer(this, false, 'q1')" class="w-full text-left px-3 py-2 rounded-xl border border-slate-200 hover:bg-sky-50 font-semibold transition cursor-pointer">A) Geoportal SEMA-MT</button>
-            <button onclick="checkAnswer(this, true, 'q1')" class="w-full text-left px-3 py-2 rounded-xl border border-slate-200 hover:bg-sky-50 font-semibold transition cursor-pointer">B) Mapa Interativo do CEMADEN</button>
-            <button onclick="checkAnswer(this, false, 'q1')" class="w-full text-left px-3 py-2 rounded-xl border border-slate-200 hover:bg-sky-50 font-semibold transition cursor-pointer">C) Portal de Metadados</button>
+            <button onclick="checkAnswer(this, false, 'q1')" class="quiz-opt w-full text-left px-3 py-2 rounded-xl border border-slate-200 hover:bg-sky-50 font-semibold transition cursor-pointer">A) Geoportal SEMA-MT</button>
+            <button onclick="checkAnswer(this, true, 'q1')" class="quiz-opt w-full text-left px-3 py-2 rounded-xl border border-slate-200 hover:bg-sky-50 font-semibold transition cursor-pointer">B) Mapa Interativo do CEMADEN</button>
+            <button onclick="checkAnswer(this, false, 'q1')" class="quiz-opt w-full text-left px-3 py-2 rounded-xl border border-slate-200 hover:bg-sky-50 font-semibold transition cursor-pointer">C) Portal de Metadados</button>
           </div>
           <div id="feedback-q1" class="text-xs font-bold hidden"></div>
         </div>
 
-        <!-- Pergunta 2 -->
-        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-3">
-          <div class="font-extrabold text-sm text-slate-900">2. Você precisa de um mapa bem detalhado dos córregos e parques de Mato Grosso para um trabalho escolar. Onde ir?</div>
+        <!-- Pergunta 2 (SEMA-MT) -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-3" data-quiz="q2">
+          <div class="font-extrabold text-sm text-slate-900">2. Você precisa de um mapa detalhado (1:25.000) dos córregos e parques de Mato Grosso. Onde ir?</div>
           <div class="space-y-2 text-xs">
-            <button onclick="checkAnswer(this, true, 'q2')" class="w-full text-left px-3 py-2 rounded-xl border border-slate-200 hover:bg-sky-50 font-semibold transition cursor-pointer">A) Geoportal SEMA-MT (escala 1:25.000)</button>
-            <button onclick="checkAnswer(this, false, 'q2')" class="w-full text-left px-3 py-2 rounded-xl border border-slate-200 hover:bg-sky-50 font-semibold transition cursor-pointer">B) Sistema SAR de Reservatórios</button>
-            <button onclick="checkAnswer(this, false, 'q2')" class="w-full text-left px-3 py-2 rounded-xl border border-slate-200 hover:bg-sky-50 font-semibold transition cursor-pointer">C) Apenas previsão do tempo</button>
+            <button onclick="checkAnswer(this, true, 'q2')" class="quiz-opt w-full text-left px-3 py-2 rounded-xl border border-slate-200 hover:bg-sky-50 font-semibold transition cursor-pointer">A) Geoportal SEMA-MT</button>
+            <button onclick="checkAnswer(this, false, 'q2')" class="quiz-opt w-full text-left px-3 py-2 rounded-xl border border-slate-200 hover:bg-sky-50 font-semibold transition cursor-pointer">B) Sistema SAR de Reservatórios</button>
+            <button onclick="checkAnswer(this, false, 'q2')" class="quiz-opt w-full text-left px-3 py-2 rounded-xl border border-slate-200 hover:bg-sky-50 font-semibold transition cursor-pointer">C) Apenas previsão do tempo</button>
           </div>
           <div id="feedback-q2" class="text-xs font-bold hidden"></div>
         </div>
 
-        <!-- Pergunta 3 -->
-        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-3">
+        <!-- Pergunta 3 (HidroWeb / ANA) -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-3" data-quiz="q3">
           <div class="font-extrabold text-sm text-slate-900">3. Qual sistema da ANA permite baixar o histórico de vazão e nível dos rios de todo o Brasil?</div>
           <div class="space-y-2 text-xs">
-            <button onclick="checkAnswer(this, false, 'q3')" class="w-full text-left px-3 py-2 rounded-xl border border-slate-200 hover:bg-sky-50 font-semibold transition cursor-pointer">A) Portal INMET</button>
-            <button onclick="checkAnswer(this, false, 'q3')" class="w-full text-left px-3 py-2 rounded-xl border border-slate-200 hover:bg-sky-50 font-semibold transition cursor-pointer">B) Mapa de Satélite GOES</button>
-            <button onclick="checkAnswer(this, true, 'q3')" class="w-full text-left px-3 py-2 rounded-xl border border-slate-200 hover:bg-sky-50 font-semibold transition cursor-pointer">C) HidroWeb (SNIRH / ANA)</button>
+            <button onclick="checkAnswer(this, false, 'q3')" class="quiz-opt w-full text-left px-3 py-2 rounded-xl border border-slate-200 hover:bg-sky-50 font-semibold transition cursor-pointer">A) Portal INMET</button>
+            <button onclick="checkAnswer(this, false, 'q3')" class="quiz-opt w-full text-left px-3 py-2 rounded-xl border border-slate-200 hover:bg-sky-50 font-semibold transition cursor-pointer">B) Mapa de Satélite GOES</button>
+            <button onclick="checkAnswer(this, true, 'q3')" class="quiz-opt w-full text-left px-3 py-2 rounded-xl border border-slate-200 hover:bg-sky-50 font-semibold transition cursor-pointer">C) HidroWeb (SNIRH / ANA)</button>
           </div>
           <div id="feedback-q3" class="text-xs font-bold hidden"></div>
         </div>
+
+        <!-- Pergunta 4 (INMET) -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-3" data-quiz="q4">
+          <div class="font-extrabold text-sm text-slate-900">4. Onde você consulta imagens de satélite e gráficos hora a hora de temperatura e umidade do ar?</div>
+          <div class="space-y-2 text-xs">
+            <button onclick="checkAnswer(this, false, 'q4')" class="quiz-opt w-full text-left px-3 py-2 rounded-xl border border-slate-200 hover:bg-sky-50 font-semibold transition cursor-pointer">A) Segurança de Barragens (SNISB)</button>
+            <button onclick="checkAnswer(this, true, 'q4')" class="quiz-opt w-full text-left px-3 py-2 rounded-xl border border-slate-200 hover:bg-sky-50 font-semibold transition cursor-pointer">B) Portal do INMET</button>
+            <button onclick="checkAnswer(this, false, 'q4')" class="quiz-opt w-full text-left px-3 py-2 rounded-xl border border-slate-200 hover:bg-sky-50 font-semibold transition cursor-pointer">C) Fichas de Campo</button>
+          </div>
+          <div id="feedback-q4" class="text-xs font-bold hidden"></div>
+        </div>
+      </div>
+
+      <!-- MEDALHA DIGITAL DESBLOQUEADA AO ACERTAR TODAS -->
+      <div id="quiz-medal" class="hidden bg-gradient-to-r from-amber-100 via-yellow-50 to-emerald-100 border-2 border-amber-300 rounded-3xl p-6 text-center space-y-3 shadow-md panel-anim">
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div class="text-5xl">🏅</div>
+          <div class="text-center sm:text-left">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-amber-800">Conquista Desbloqueada!</div>
+            <h3 class="font-display text-2xl font-bold text-slate-900">Guardião das Águas de Mato Grosso</h3>
+            <p class="text-xs sm:text-sm text-slate-700">Parabéns! Você acertou todas as 4 perguntas e já sabe usar os sistemas oficiais de recursos hídricos!</p>
+          </div>
+        </div>
+        <button onclick="resetQuiz()" class="px-5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition cursor-pointer">
+          🔄 Jogar Novamente
+        </button>
       </div>
     </section>
 
-    <!-- CRÉDITOS, REFERÊNCIAS ABNT E DECLARAÇÃO DE IA (CONCISO E COMPLETO) -->
+    <!-- CRÉDITOS, QR CODE PARA SALA DE AULA, LICENÇA CREATIVE COMMONS E REFERÊNCIAS ABNT -->
     <section id="referencias" class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-          <div class="text-[11px] font-extrabold uppercase tracking-wider text-sky-700">Autores / Discentes</div>
-          <div class="font-bold text-slate-900 text-sm mt-1">Ana Eva Rezende Kumakura</div>
-          <div class="font-bold text-slate-900 text-sm">Daniel Mateus Guia da Costa</div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+        <div class="lg:col-span-9 grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-sky-700">Autores / Discentes</div>
+            <div class="font-bold text-slate-900 text-sm mt-1">Ana Eva Rezende Kumakura</div>
+            <div class="font-bold text-slate-900 text-sm">Daniel Mateus Guia da Costa</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-sky-700">Docente Orientadora</div>
+            <div class="font-bold text-slate-900 text-sm mt-1">Prof.ª Dr.ª Solange Aparecida Arrolho da Silva</div>
+            <div class="text-xs text-slate-500 mt-0.5">Instrumentos de Gestão de Recursos Hídricos</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-sky-700">Instituição &amp; Licença</div>
+            <div class="font-bold text-slate-900 text-sm mt-1">UNEMAT &bull; Polo Cuiabá - MT</div>
+            <div class="text-xs text-slate-500 mt-0.5">PROFÁGUA / CAPES / ANA &bull; 2026</div>
+            <span class="inline-block mt-1.5 px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">CC BY-NC-SA 4.0 (Uso Educacional Livre)</span>
+          </div>
         </div>
-        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-          <div class="text-[11px] font-extrabold uppercase tracking-wider text-sky-700">Docente Orientadora</div>
-          <div class="font-bold text-slate-900 text-sm mt-1">Prof.ª Dr.ª Solange Aparecida Arrolho da Silva</div>
-          <div class="text-xs text-slate-500 mt-0.5">Instrumentos de Gestão de Recursos Hídricos</div>
-        </div>
-        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-          <div class="text-[11px] font-extrabold uppercase tracking-wider text-sky-700">Instituição</div>
-          <div class="font-bold text-slate-900 text-sm mt-1">UNEMAT &bull; Polo Cuiabá - MT</div>
-          <div class="text-xs text-slate-500 mt-0.5">PROFÁGUA / CAPES / ANA &bull; 2026</div>
+
+        <!-- QR CODE OFICIAL PARA CELULAR / SALA DE AULA / TV -->
+        <div class="lg:col-span-3 flex flex-col items-center justify-center p-4 rounded-2xl bg-sky-50 border border-sky-200 text-center">
+          <img src="./img/qrcode_cartilha.png" alt="QR Code para abrir a Cartilha no celular" class="w-28 h-28 rounded-xl border border-slate-200 bg-white p-1.5 shadow-xs">
+          <div class="text-xs font-extrabold text-sky-950 mt-2">📱 Acesse no Celular</div>
+          <div class="text-[10px] text-slate-500 leading-tight mt-0.5">Aponte a câmera para abrir esta cartilha</div>
         </div>
       </div>
 
@@ -730,10 +994,10 @@
 
   </main>
 
-  <!-- RODAPÉ COM LOGOS E LINK OFICIAL PERMANENTE -->
+  <!-- RODAPÉ COM LOGOS, CREATIVE COMMONS E LINK OFICIAL PERMANENTE -->
   <footer class="bg-slate-900 text-slate-300 py-10 mt-12 border-t border-slate-800 no-print">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-6 text-center">
-      <div class="bg-white/95 rounded-2xl px-6 py-3 inline-flex flex-wrap items-center justify-center gap-6 shadow-md">
+      <div class="logo-ribbon bg-white/95 rounded-2xl px-6 py-3 inline-flex flex-wrap items-center justify-center gap-6 shadow-md">
         <img src="./img/logo_unemat.png" alt="UNEMAT" class="h-8 sm:h-9 w-auto object-contain">
         <img src="./img/logo_profagua.png" alt="PROFÁGUA" class="h-8 sm:h-9 w-auto object-contain">
         <img src="./img/logo_capes.png" alt="CAPES" class="h-8 sm:h-9 w-auto object-contain">
@@ -742,6 +1006,7 @@
       <div class="text-xs space-y-1.5">
         <p class="font-bold text-white text-sm">PROFÁGUA &bull; Mestrado Profissional em Rede Nacional em Gestão e Regulação de Recursos Hídricos</p>
         <p class="text-slate-400">Universidade do Estado de Mato Grosso (UNEMAT) &bull; Polo Cuiabá &bull; CAPES / ANA</p>
+        <p class="text-slate-400">Licença Aberta Creative Commons <strong class="text-emerald-400">CC BY-NC-SA 4.0</strong> &mdash; Livre para uso educacional em escolas e universidades com crédito aos autores.</p>
         <p class="text-cyan-400 pt-1">
           Link Oficial: <a href="https://anakumakura.github.io/cartilha_sistema_informacao_recursos_hidricos/" class="underline hover:text-white transition">https://anakumakura.github.io/cartilha_sistema_informacao_recursos_hidricos/</a>
         </p>
@@ -749,9 +1014,21 @@
     </div>
   </footer>
 
-  <!-- SCRIPTS INTERATIVOS (ABAS, QUIZ E LIGHTBOX) -->
+  <!-- SCRIPTS INTERATIVOS (ACESSIBILIDADE, ABAS, MISSÃO, QUIZ GAMIFICADO E LIGHTBOX) -->
   <script>
-    // Controle das Abas Dinâmicas
+    // 1. Acessibilidade (Tamanho da Fonte e Alto Contraste)
+    let currentFontSize = 16;
+    function changeFontSize(delta) {
+      currentFontSize = Math.min(22, Math.max(13, currentFontSize + delta * 1.5));
+      document.documentElement.style.fontSize = currentFontSize + 'px';
+    }
+    function toggleContrast() {
+      const isHC = document.body.classList.toggle('high-contrast');
+      const btn = document.getElementById('btn-contrast');
+      btn.setAttribute('aria-pressed', isHC ? 'true' : 'false');
+    }
+
+    // 2. Controle das Abas Dinâmicas com ARIA
     const tabStyles = {
       hidroweb: ['bg-cyan-600', 'text-white'],
       sema: ['bg-emerald-600', 'text-white'],
@@ -777,14 +1054,33 @@
         const btn = document.getElementById('btn-' + b);
         btn.classList.remove('active', 'bg-cyan-600', 'bg-emerald-600', 'bg-amber-500', 'bg-purple-600', 'bg-slate-900', 'text-white');
         btn.classList.add('bg-white', 'text-slate-700');
+        btn.setAttribute('aria-selected', 'false');
       });
 
       const activeBtn = document.getElementById('btn-' + tabName);
       activeBtn.classList.remove('bg-white', 'text-slate-700', 'bg-slate-100', 'text-slate-600');
       activeBtn.classList.add('active', ...tabStyles[tabName]);
+      activeBtn.setAttribute('aria-selected', 'true');
     }
 
-    // Controle do Quiz do Hidro
+    // 3. Missão Prática do Hidro (Progresso)
+    function updateMission() {
+      const checks = document.querySelectorAll('.mission-check');
+      const done = Array.from(checks).filter(c => c.checked).length;
+      const total = checks.length;
+      document.getElementById('mission-count').textContent = done + ' / ' + total;
+      document.getElementById('mission-bar').style.width = (done / total * 100) + '%';
+      const banner = document.getElementById('mission-complete');
+      if (done === total) {
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    // 4. Quiz Gamificado do Hidro (4 Perguntas + Medalha)
+    const correctMap = { q1: false, q2: false, q3: false, q4: false };
+
     function checkAnswer(btn, isCorrect, qId) {
       const fb = document.getElementById('feedback-' + qId);
       const parent = btn.parentElement;
@@ -796,14 +1092,38 @@
         btn.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-900');
         fb.classList.add('text-emerald-700');
         fb.textContent = '🎉 Acertou! O Hidro ficou orgulhoso!';
+        correctMap[qId] = true;
       } else {
         btn.classList.add('bg-rose-100', 'border-rose-400', 'text-rose-900');
         fb.classList.add('text-rose-600');
         fb.textContent = '💧 Quase lá! Tente outra opção.';
+        correctMap[qId] = false;
+      }
+      const totalCorrect = Object.values(correctMap).filter(Boolean).length;
+      document.getElementById('quiz-score').textContent = totalCorrect + ' / 4';
+      const medal = document.getElementById('quiz-medal');
+      if (totalCorrect === 4) {
+        medal.classList.remove('hidden');
+      } else {
+        medal.classList.add('hidden');
       }
     }
 
-    // Controle do Lightbox HD
+    function resetQuiz() {
+      ['q1', 'q2', 'q3', 'q4'].forEach(qId => {
+        correctMap[qId] = false;
+        const fb = document.getElementById('feedback-' + qId);
+        fb.classList.add('hidden');
+        const box = document.querySelector('[data-quiz="' + qId + '"]');
+        box.querySelectorAll('.quiz-opt').forEach(b => {
+          b.classList.remove('bg-emerald-100', 'border-emerald-500', 'text-emerald-900', 'bg-rose-100', 'border-rose-400', 'text-rose-900');
+        });
+      });
+      document.getElementById('quiz-score').textContent = '0 / 4';
+      document.getElementById('quiz-medal').classList.add('hidden');
+    }
+
+    // 5. Lightbox HD
     let isZoomed = false;
     function openLightbox(src, caption) {
       const modal = document.getElementById('lightbox');
