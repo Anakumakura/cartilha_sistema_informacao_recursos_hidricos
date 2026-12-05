@@ -292,27 +292,58 @@
         </div>
       </div>
 
-      <!-- 4 Pilares rápidos -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
-        <div class="p-4 rounded-2xl bg-sky-50 border border-sky-100 space-y-1">
-          <div class="text-2xl">🌊</div>
-          <div class="font-bold text-slate-900 text-sm">Rios do Brasil</div>
-          <p class="text-xs text-slate-600">Níveis e vazões pela <strong class="text-sky-800">ANA</strong>.</p>
-        </div>
-        <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-100 space-y-1">
-          <div class="text-2xl">🗺️</div>
-          <div class="font-bold text-slate-900 text-sm">Mapas de MT</div>
-          <p class="text-xs text-slate-600">Nascentes e usos na <strong class="text-emerald-800">SEMA-MT</strong>.</p>
-        </div>
-        <div class="p-4 rounded-2xl bg-amber-50 border border-amber-100 space-y-1">
-          <div class="text-2xl">🌤️</div>
-          <div class="font-bold text-slate-900 text-sm">Clima e Chuva</div>
-          <p class="text-xs text-slate-600">Satélites e gráficos do <strong class="text-amber-800">INMET</strong>.</p>
-        </div>
-        <div class="p-4 rounded-2xl bg-purple-50 border border-purple-100 space-y-1">
-          <div class="text-2xl">⚠️</div>
-          <div class="font-bold text-slate-900 text-sm">Alertas de Risco</div>
-          <p class="text-xs text-slate-600">Prevenção de cheias no <strong class="text-purple-800">CEMADEN</strong>.</p>
+      <!-- AS 4 FERRAMENTAS EM DETALHE (COM DESTAQUE PARA O GEOPORTAL SEMA-MT) -->
+      <div class="pt-2 space-y-3">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Conheça as 4 ferramentas e o que você encontra em cada uma:</div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <!-- DESTAQUE: GEOPORTAL SEMA-MT -->
+          <button type="button" onclick="goToPlatform('sema')" class="text-left p-4 rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50 border-2 border-emerald-400 shadow-sm hover:shadow-md transition space-y-2 relative cursor-pointer group">
+            <span class="absolute -top-2.5 right-3 px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold tracking-wide shadow-xs">⭐ DESTAQUE MT</span>
+            <div class="flex items-center gap-2">
+              <span class="text-2xl">🗺️</span>
+              <div class="font-extrabold text-emerald-950 text-sm group-hover:text-emerald-700">Geoportal SEMA-MT</div>
+            </div>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              O mapa ambiental mais detalhado de Mato Grosso! Aqui você encontra <strong>rios e córregos (escala 1:25.000)</strong>, nascentes, drenos, <strong>outorgas de uso da água (SIGA)</strong>, biomas, parques e áreas protegidas.
+            </p>
+            <div class="text-[11px] font-bold text-emerald-700 pt-1">Explorar Geoportal &darr;</div>
+          </button>
+
+          <!-- HIDROWEB / ANA -->
+          <button type="button" onclick="goToPlatform('hidroweb')" class="text-left p-4 rounded-2xl bg-sky-50/80 hover:bg-sky-50 border border-sky-200 hover:border-sky-400 transition space-y-2 cursor-pointer group">
+            <div class="flex items-center gap-2">
+              <span class="text-2xl">🌊</span>
+              <div class="font-extrabold text-sky-950 text-sm group-hover:text-sky-700">HidroWeb (ANA)</div>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              O banco nacional dos rios brasileiros. Você encontra <strong>séries históricas de vazão (m³/s)</strong>, nível dos rios (cotas), chuvas diárias, sedimentos, qualidade da água e planilhas gratuitas.
+            </p>
+            <div class="text-[11px] font-bold text-sky-700 pt-1">Explorar HidroWeb &darr;</div>
+          </button>
+
+          <!-- INMET -->
+          <button type="button" onclick="goToPlatform('inmet')" class="text-left p-4 rounded-2xl bg-amber-50/80 hover:bg-amber-50 border border-amber-200 hover:border-amber-400 transition space-y-2 cursor-pointer group">
+            <div class="flex items-center gap-2">
+              <span class="text-2xl">🌤️</span>
+              <div class="font-extrabold text-amber-950 text-sm group-hover:text-amber-700">Portal INMET</div>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Monitoramento do clima em tempo real. Você encontra <strong>imagens de satélite GOES</strong>, temperatura máxima/mínima, umidade do ar, ventos, pressão e gráficos prontos para baixar em CSV.
+            </p>
+            <div class="text-[11px] font-bold text-amber-700 pt-1">Explorar INMET &darr;</div>
+          </button>
+
+          <!-- CEMADEN -->
+          <button type="button" onclick="goToPlatform('cemaden')" class="text-left p-4 rounded-2xl bg-purple-50/80 hover:bg-purple-50 border border-purple-200 hover:border-purple-400 transition space-y-2 cursor-pointer group">
+            <div class="flex items-center gap-2">
+              <span class="text-2xl">⚠️</span>
+              <div class="font-extrabold text-purple-950 text-sm group-hover:text-purple-700">CEMADEN Alertas</div>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Radar de prevenção de desastres naturais. Você encontra <strong>chuva acumulada nas últimas 24h</strong> por cores de alerta, sensores automáticos (PCDs) e apoio contra enchentes e secas.
+            </p>
+            <div class="text-[11px] font-bold text-purple-700 pt-1">Explorar CEMADEN &darr;</div>
+          </button>
         </div>
       </div>
     </section>
@@ -382,13 +413,13 @@
         <p class="text-sm sm:text-base text-slate-600">Clique nas abas abaixo para ver telas reais, aprender a mexer e ampliar qualquer imagem em alta definição.</p>
       </div>
 
-      <!-- BOTÕES DE ABAS INTERATIVAS ACESSÍVEIS -->
+      <!-- BOTÕES DE ABAS INTERATIVAS ACESSÍVEIS (GEOPORTAL SEMA-MT EM DESTAQUE PRINCIPAL) -->
       <div class="flex flex-wrap items-center justify-center gap-2.5 no-print" role="tablist" aria-label="Sistemas de Recursos Hídricos">
-        <button onclick="selectTab('hidroweb')" id="btn-hidroweb" role="tab" aria-selected="true" aria-controls="tab-hidroweb" class="tab-btn active px-5 py-3 rounded-2xl font-bold text-sm bg-cyan-600 text-white transition cursor-pointer flex items-center gap-2">
-          <span>🌊</span><span>HidroWeb (ANA)</span>
+        <button onclick="selectTab('sema')" id="btn-sema" role="tab" aria-selected="true" aria-controls="tab-sema" class="tab-btn active px-5 py-3 rounded-2xl font-bold text-sm bg-emerald-600 text-white transition cursor-pointer flex items-center gap-2">
+          <span>🗺️</span><span>Geoportal SEMA-MT</span><span class="px-1.5 py-0.5 rounded-full bg-white/20 text-[10px] font-extrabold">⭐ MT</span>
         </button>
-        <button onclick="selectTab('sema')" id="btn-sema" role="tab" aria-selected="false" aria-controls="tab-sema" class="tab-btn px-5 py-3 rounded-2xl font-bold text-sm bg-white text-slate-700 border border-slate-200 hover:border-emerald-400 hover:bg-emerald-50 transition cursor-pointer flex items-center gap-2">
-          <span>🗺️</span><span>Geoportal SEMA-MT</span>
+        <button onclick="selectTab('hidroweb')" id="btn-hidroweb" role="tab" aria-selected="false" aria-controls="tab-hidroweb" class="tab-btn px-5 py-3 rounded-2xl font-bold text-sm bg-white text-slate-700 border border-slate-200 hover:border-cyan-400 hover:bg-cyan-50 transition cursor-pointer flex items-center gap-2">
+          <span>🌊</span><span>HidroWeb (ANA)</span>
         </button>
         <button onclick="selectTab('inmet')" id="btn-inmet" role="tab" aria-selected="false" aria-controls="tab-inmet" class="tab-btn px-5 py-3 rounded-2xl font-bold text-sm bg-white text-slate-700 border border-slate-200 hover:border-amber-400 hover:bg-amber-50 transition cursor-pointer flex items-center gap-2">
           <span>🌤️</span><span>INMET (Clima)</span>
@@ -402,7 +433,7 @@
       </div>
 
       <!-- ==================== PAINEL 1: HIDROWEB (ANA) ==================== -->
-      <div id="tab-hidroweb" role="tabpanel" aria-labelledby="btn-hidroweb" class="tab-panel panel-anim space-y-6">
+      <div id="tab-hidroweb" role="tabpanel" aria-labelledby="btn-hidroweb" class="tab-panel panel-anim hidden space-y-6">
         <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-cyan-200 space-y-6">
           <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
             <div class="space-y-1">
@@ -412,6 +443,14 @@
             <a href="https://www.snirh.gov.br/hidroweb" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
               <span>Abrir HidroWeb Oficial</span><span>↗</span>
             </a>
+          </div>
+
+          <!-- O que você encontra no HidroWeb -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-cyan-50/60 border border-cyan-100"><strong class="text-cyan-900 block mb-0.5">📈 Séries Históricas</strong>Dados de vazão (m³/s) e nível (cota) dos rios ao longo de décadas.</div>
+            <div class="p-3 rounded-xl bg-cyan-50/60 border border-cyan-100"><strong class="text-cyan-900 block mb-0.5">🌧️ Chuvas Diárias</strong>Registros oficiais da Rede Hidrometeorológica Nacional (RHN).</div>
+            <div class="p-3 rounded-xl bg-cyan-50/60 border border-cyan-100"><strong class="text-cyan-900 block mb-0.5">🧪 Qualidade &amp; Sedimentos</strong>Parâmetros de qualidade da água e transporte de sedimentos.</div>
+            <div class="p-3 rounded-xl bg-cyan-50/60 border border-cyan-100"><strong class="text-cyan-900 block mb-0.5">📊 Planilhas e API</strong>Downloads em lote (TXT/CSV/MDB) e API para Python e R.</div>
           </div>
 
           <div class="flex items-center gap-4 bg-cyan-50/80 border border-cyan-200 rounded-2xl p-4">
@@ -471,17 +510,28 @@
         </div>
       </div>
 
-      <!-- ==================== PAINEL 2: GEOPORTAL SEMA-MT ==================== -->
-      <div id="tab-sema" role="tabpanel" aria-labelledby="btn-sema" class="tab-panel panel-anim hidden space-y-6">
-        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-emerald-200 space-y-6">
-          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
-            <div class="space-y-1">
-              <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">🗺️ Nível Estadual • Mato Grosso</span>
-              <h3 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">Geoportal SEMA-MT: Mapas em Super Zoom</h3>
+      <!-- ==================== PAINEL 2: GEOPORTAL SEMA-MT (DESTAQUE PRINCIPAL) ==================== -->
+      <div id="tab-sema" role="tabpanel" aria-labelledby="btn-sema" class="tab-panel panel-anim space-y-6">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border-2 border-emerald-400 space-y-6 relative overflow-hidden">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-emerald-100 pb-4">
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-extrabold shadow-xs">⭐ DESTAQUE MATO GROSSO</span>
+                <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">🗺️ Nível Estadual • SEMA-MT</span>
+              </div>
+              <h3 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">Geoportal SEMA-MT: O Super Mapa Ambiental de Mato Grosso</h3>
             </div>
-            <a href="https://geoportal.sema.mt.gov.br/" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+            <a href="https://geoportal.sema.mt.gov.br/" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-md transition flex items-center gap-1.5">
               <span>Abrir Geoportal SEMA-MT</span><span>↗</span>
             </a>
+          </div>
+
+          <!-- O que você encontra no Geoportal SEMA-MT -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200"><strong class="text-emerald-900 block mb-0.5">💧 Hidrografia 1:25.000</strong>Mapa em super zoom com rios, córregos, nascentes, lagos e canais de drenagem (<em>Drenos - SEMA</em>).</div>
+            <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200"><strong class="text-emerald-900 block mb-0.5">📜 Outorgas (SIGA)</strong>Todos os pontos autorizados de captação de água em rios, poços tubulares, irrigação e efluentes.</div>
+            <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200"><strong class="text-emerald-900 block mb-0.5">🌿 Biomas &amp; Áreas Protegidas</strong>Limites do Cerrado, Pantanal e Amazônia, Unidades de Conservação, Terras Indígenas e municípios.</div>
+            <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200"><strong class="text-emerald-900 block mb-0.5">🛠️ Régua, Satélite &amp; Mapas</strong>Mede distâncias/áreas na tela, consulta detalhes com o botão <strong>"i"</strong> e baixa camadas para QGIS.</div>
           </div>
 
           <div class="flex items-center gap-4 bg-emerald-50/80 border border-emerald-200 rounded-2xl p-4">
@@ -541,6 +591,14 @@
             </a>
           </div>
 
+          <!-- O que você encontra no INMET -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-100"><strong class="text-amber-900 block mb-0.5">🛰️ Satélite GOES ao Vivo</strong>Acompanhamento de nuvens de tempestade e frentes frias no Brasil.</div>
+            <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-100"><strong class="text-amber-900 block mb-0.5">🌡️ Temperatura &amp; Umidade</strong>Dados hora a hora de calor, sensação térmica e umidade do ar em MT.</div>
+            <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-100"><strong class="text-amber-900 block mb-0.5">💨 Vento, Chuva &amp; Pressão</strong>Chuva horária, diária e mensal, além de velocidade e direção dos ventos.</div>
+            <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-100"><strong class="text-amber-900 block mb-0.5">📥 Gráficos e CSV</strong>Curvas prontas para visualizar na tela ou baixar em planilha CSV.</div>
+          </div>
+
           <div class="flex items-center gap-4 bg-amber-50/80 border border-amber-200 rounded-2xl p-4">
             <img src="./img/mascote_hidro.png" alt="Dica do Hidro" class="w-14 h-14 object-contain flex-shrink-0">
             <div class="text-xs sm:text-sm text-slate-700">
@@ -585,6 +643,14 @@
             <a href="https://www.cemaden.gov.br/mapainterativo/" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
               <span>Abrir Mapa CEMADEN</span><span>↗</span>
             </a>
+          </div>
+
+          <!-- O que você encontra no CEMADEN -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-purple-50/70 border border-purple-100"><strong class="text-purple-900 block mb-0.5">🚦 Chuva em 24h por Cores</strong>Mapa em tempo real mostrando onde a chuva está fraca, forte ou em alerta.</div>
+            <div class="p-3 rounded-xl bg-purple-50/70 border border-purple-100"><strong class="text-purple-900 block mb-0.5">📡 Pluviômetros (PCDs)</strong>Sensores automáticos atualizados a cada poucos minutos em cidades monitoradas.</div>
+            <div class="p-3 rounded-xl bg-purple-50/70 border border-purple-100"><strong class="text-purple-900 block mb-0.5">🛡️ Alertas de Desastres</strong>Monitoramento de risco de alagamentos, enxurradas, cheias e estiagens.</div>
+            <div class="p-3 rounded-xl bg-purple-50/70 border border-purple-100"><strong class="text-purple-900 block mb-0.5">📥 Download de Registros</strong>Arquivos de radares, estações pluviométricas, hidrológicas e geotécnicas.</div>
           </div>
 
           <div class="flex items-center gap-4 bg-purple-50/80 border border-purple-200 rounded-2xl p-4">
@@ -1139,6 +1205,12 @@
       activeBtn.classList.remove('bg-white', 'text-slate-700', 'bg-slate-100', 'text-slate-600');
       activeBtn.classList.add('active', ...tabStyles[tabName]);
       activeBtn.setAttribute('aria-selected', 'true');
+    }
+
+    function goToPlatform(tabName) {
+      selectTab(tabName);
+      const target = document.getElementById('explorar');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     // 3. Efeitos de Celebração: Fogos de Confete (Canvas) + Som de Palminhas (Web Audio API)
